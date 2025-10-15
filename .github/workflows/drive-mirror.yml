@@ -1,0 +1,60 @@
+name: Mirror repo to Google Drive and build PDF
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+env:
+  TZ: "Europe/Riga"
+  DRIVE_ROOT: "gdrive_research:"
+  PDF_NAME: "research.pdf"
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo (with LFS)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Build LaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: research/latex
+          root_file: research.tex
+          latexmk_use_lualatex: false
+          extra_system_packages: "biber"
+
+      - name: Prepare latest and versioned PDFs
+        run: |
+          mkdir -p research/latest
+          SHORT_SHA=$(git rev-parse --short HEAD)
+          STAMP=$(date +'%Y-%m-%d_%H%M')
+          cp -f "research/latex/${{ env.PDF_NAME }}" "research/latest/latest.pdf"
+          cp -f "research/latex/${{ env.PDF_NAME }}" "research/latest/research_${STAMP}_${SHORT_SHA}.pdf"
+
+      - name: Install rclone
+        run: curl -fsSL https://rclone.org/install.sh | sudo bash
+
+      - name: Configure rclone
+        env:
+          RCLONE_CONFIG: ${{ secrets.RCLONE_CONFIG }}
+        run: |
+          mkdir -p ~/.config/rclone
+          echo "$RCLONE_CONFIG" > ~/.config/rclone/rclone.conf
+          rclone version
+          rclone about "${{ env.DRIVE_ROOT }}" || true
+
+      - name: Mirror entire repo to Google Drive
+        run: |
+          rclone sync . "${{ env.DRIVE_ROOT }}" \
+            --exclude-from=.drive-exclude \
+            --create-empty-src-dirs \
+            --copy-links \
+            --checksum \
+            --delete-excluded \
+            --progress
+
