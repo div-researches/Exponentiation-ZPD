@@ -27,14 +27,16 @@ jobs:
           root_file: research.tex
           latexmk_use_lualatex: false
           extra_system_packages: "biber"
+          args: -auxdir="$RUNNER_TEMP/latex-aux" -outdir="$RUNNER_TEMP/latex-out"
 
-      - name: Prepare latest and versioned PDFs
+      - name: Place latest PDF in research/latest
         run: |
           mkdir -p research/latest
+          find research/latest -type f -name '*.pdf' -delete || true
           SHORT_SHA=$(git rev-parse --short HEAD)
           STAMP=$(date +'%Y-%m-%d_%H%M')
-          cp -f "research/latex/${{ env.PDF_NAME }}" "research/latest/latest.pdf"
-          cp -f "research/latex/${{ env.PDF_NAME }}" "research/latest/research_${STAMP}_${SHORT_SHA}.pdf"
+          cp -f "$RUNNER_TEMP/latex-out/research.pdf" "research/latest/research_${STAMP}_${SHORT_SHA}.pdf"
+          rm -rf "$RUNNER_TEMP/latex-aux" "$RUNNER_TEMP/latex-out" || true
 
       - name: Install rclone
         run: curl -fsSL https://rclone.org/install.sh | sudo bash
