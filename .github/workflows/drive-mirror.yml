@@ -23,7 +23,7 @@ jobs:
           fetch-depth: 0
           lfs: true
 
-      - name: Prep dirs: latest clean and tmp
+      - name: Prep dirs
         run: |
           mkdir -p research/latest
           find research/latest -mindepth 1 -not -name '.gitkeep' -delete || true
@@ -72,7 +72,6 @@ jobs:
         run: |
           rclone sync . "${{ env.DRIVE_ROOT }}" \
             --exclude-from=.drive-exclude \
-            --exclude "/.drive-exclude" \
             --exclude "/.ci-latex-tmp/**" \
             --create-empty-src-dirs \
             --copy-links \
