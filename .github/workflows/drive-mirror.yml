@@ -20,23 +20,25 @@ jobs:
           fetch-depth: 0
           lfs: true
 
-      - name: Build LaTeX
+      - name: Prepare latest dir
+        run: |
+          mkdir -p research/latest
+          find research/latest -mindepth 1 -delete || true
+
+      - name: Build LaTeX into latest
         uses: xu-cheng/latex-action@v3
         with:
           working_directory: research/latex
           root_file: research.tex
           latexmk_use_lualatex: false
           extra_system_packages: "biber"
-          args: -auxdir="$RUNNER_TEMP/latex-aux" -outdir="$RUNNER_TEMP/latex-out"
+          args: -auxdir="research/latest" -outdir="research/latest"
 
-      - name: Place latest PDF in research/latest
+      - name: Rename PDF
         run: |
-          mkdir -p research/latest
-          find research/latest -type f -name '*.pdf' -delete || true
           SHORT_SHA=$(git rev-parse --short HEAD)
           STAMP=$(date +'%Y-%m-%d_%H%M')
-          cp -f "$RUNNER_TEMP/latex-out/research.pdf" "research/latest/research_${STAMP}_${SHORT_SHA}.pdf"
-          rm -rf "$RUNNER_TEMP/latex-aux" "$RUNNER_TEMP/latex-out" || true
+          mv -f "research/latest/${{ env.PDF_NAME }}" "research/latest/research_${STAMP}_${SHORT_SHA}.pdf"
 
       - name: Install rclone
         run: curl -fsSL https://rclone.org/install.sh | sudo bash
@@ -48,12 +50,10 @@ jobs:
           mkdir -p ~/.config/rclone
           echo "$RCLONE_CONFIG" > ~/.config/rclone/rclone.conf
           rclone version
-          rclone about "${{ env.DRIVE_ROOT }}" || true
 
-      - name: Mirror entire repo to Google Drive
+      - name: Mirror entire repo to Drive
         run: |
           rclone sync . "${{ env.DRIVE_ROOT }}" \
-            --exclude-from=.drive-exclude \
             --create-empty-src-dirs \
             --copy-links \
             --checksum \
