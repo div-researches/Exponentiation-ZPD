@@ -24,28 +24,28 @@ jobs:
           lfs: true
 
 
-      - name: Clean latest dir
+      - name: Clean latest
         run: |
           mkdir -p research/latest
           find research/latest -mindepth 1 -not -name '.gitkeep' -delete || true
 
 
-      - name: Build LaTeX to temp
+      - name: Build LaTeX to temp (single outdir)
         uses: xu-cheng/latex-action@v3
         with:
           working_directory: research/latex
           root_file: research.tex
           latexmk_use_lualatex: false
           extra_system_packages: "biber"
-          args: -pdf -auxdir=$RUNNER_TEMP/latex-aux -outdir=$RUNNER_TEMP/latex-out
+          args: -pdf -outdir=$RUNNER_TEMP/latex-out
 
 
-      - name: Export PDF to latest dir
+      - name: Export single dated PDF to latest
         run: |
           SHORT_SHA=$(git rev-parse --short HEAD)
           STAMP=$(date +'%Y-%m-%d_%H%M')
           cp -f "$RUNNER_TEMP/latex-out/${{ env.PDF_NAME }}" "research/latest/research_${STAMP}_${SHORT_SHA}.pdf"
-          rm -rf "$RUNNER_TEMP/latex-aux" "$RUNNER_TEMP/latex-out" || true
+          rm -rf "$RUNNER_TEMP/latex-out" || true
 
 
       - name: Commit PDF back to repo
