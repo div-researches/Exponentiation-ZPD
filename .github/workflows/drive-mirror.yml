@@ -23,30 +23,27 @@ jobs:
           fetch-depth: 0
           lfs: true
 
-
-      - name: Clean latest
+      - name: Prep dirs: latest clean and tmp
         run: |
           mkdir -p research/latest
           find research/latest -mindepth 1 -not -name '.gitkeep' -delete || true
+          mkdir -p .ci-latex-tmp
 
-
-      - name: Build LaTeX to temp (single outdir)
+      - name: Build LaTeX into repo-local tmp
         uses: xu-cheng/latex-action@v3
         with:
           working_directory: research/latex
           root_file: research.tex
           latexmk_use_lualatex: false
           extra_system_packages: "biber"
-          args: -pdf -outdir=$RUNNER_TEMP/latex-out
+          args: -pdf -outdir=../../.ci-latex-tmp -jobname=research
 
-
-      - name: Export single dated PDF to latest
+      - name: Export PDF to latest and clean tmp
         run: |
           SHORT_SHA=$(git rev-parse --short HEAD)
           STAMP=$(date +'%Y-%m-%d_%H%M')
-          cp -f "$RUNNER_TEMP/latex-out/${{ env.PDF_NAME }}" "research/latest/research_${STAMP}_${SHORT_SHA}.pdf"
-          rm -rf "$RUNNER_TEMP/latex-out" || true
-
+          cp -f ".ci-latex-tmp/${{ env.PDF_NAME }}" "research/latest/research_${STAMP}_${SHORT_SHA}.pdf"
+          rm -rf .ci-latex-tmp || true
 
       - name: Commit PDF back to repo
         run: |
@@ -60,10 +57,8 @@ jobs:
             git push
           fi
 
-
       - name: Install rclone
         run: curl -fsSL https://rclone.org/install.sh | sudo bash
-
 
       - name: Configure rclone
         env:
@@ -73,11 +68,12 @@ jobs:
           echo "$RCLONE_CONFIG" > ~/.config/rclone/rclone.conf
           rclone version
 
-
       - name: Mirror entire repo to Google Drive
         run: |
           rclone sync . "${{ env.DRIVE_ROOT }}" \
             --exclude-from=.drive-exclude \
+            --exclude "/.drive-exclude" \
+            --exclude "/.ci-latex-tmp/**" \
             --create-empty-src-dirs \
             --copy-links \
             --checksum \
