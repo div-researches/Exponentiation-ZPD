@@ -1,6 +1,5 @@
-**/.git/**
-**/.github/**
-**/.drive-exclude
-**/.gitignore
-**/.gitattributes
-
+/.git/**
+/.github/**
+/.drive-exclude
+/.gitignore
+/.gitattributes
