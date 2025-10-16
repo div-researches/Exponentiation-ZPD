@@ -1,2 +1,6 @@
 **/.git/**
 **/.github/**
+**/.drive-exclude
+**/.gitignore
+**/.gitattributes
+
