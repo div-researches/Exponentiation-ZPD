@@ -33,10 +33,10 @@ jobs:
         uses: xu-cheng/latex-action@v3
         with:
           working_directory: research/latex
-          root_file: research.tex
-          latexmk_use_lualatex: false
+          root_file: main.tex
+          latexmk_use_xelatex: true
           extra_system_packages: "biber"
-          args: -pdf -outdir=../../.ci-latex-tmp -jobname=research
+          args: -outdir=../../.ci-latex-tmp -jobname=research -file-line-error -interaction=nonstopmode
 
       - name: Export PDF to latest and clean tmp
         run: |

@@ -1,0 +1,51 @@
+\documentclass[fontsize=12pt, oneside, paper=a4]{scrreprt}
+
+\usepackage[margin=2.5cm]{geometry}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}[
+   Path=fonts/TNR-v7.00/, Extension=.ttf,
+   UprightFont=TIMES,
+   BoldFont=TIMESBD,
+   ItalicFont=TIMESI,
+   BoldItalicFont=TIMESBI,
+   Ligatures=TeX
+]
+
+\usepackage[main=latvian, english]{babel}
+
+
+\usepackage{varwidth}
+
+\KOMAoptions{titlepage=true}
+
+%TODO: check line spacing and font sizing standards
+\setkomafont{title}{\bfseries\large}
+\setkomafont{titlehead}{\normalsize}
+\setkomafont{subtitle}{\normalsize}
+\setkomafont{author}{\normalsize}
+\setkomafont{publishers}{\normalsize}
+
+%TODO: correct title structure and contents
+\titlehead{\centering Daugavpils~Iespēju~vidusskola}
+\title{Ātrās kāpināšanas algoritmu\\optimizācijas paņēmieni}
+\subtitle{Zinātniski pētnieciskais darbs datorzinātnē un informātikā}
+\author{%
+	\makebox[\textwidth][r]{%
+		\begin{varwidth}[t]{\textwidth}%
+			\raggedright
+			\textbf{Darba autori:} Aigars~Plotiņš~un~Iļja~Čubrevičs,~11.klase\\
+			\textbf{Darba vadītāja:} Olga~Macko\\
+			\textbf{Darba konsultante:} Jūlija~Kanto
+		\end{varwidth}%
+	}%
+}
+
+\date{}
+\publishers{Daugavpils,\enspace2026}
+
+
+\begin{document}
+\maketitle
+\end{document}
+
