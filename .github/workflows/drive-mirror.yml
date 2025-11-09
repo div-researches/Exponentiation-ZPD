@@ -2,7 +2,8 @@ name: Mirror repo to Google Drive and build PDF
 
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - '**'
   workflow_dispatch:
 
 permissions:
@@ -15,7 +16,9 @@ env:
 
 jobs:
   sync:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repo (with LFS)
         uses: actions/checkout@v4
@@ -23,13 +26,13 @@ jobs:
           fetch-depth: 0
           lfs: true
 
-      - name: Prep dirs
+      - name: Prep dirs (clean latest + tmp)
         run: |
           mkdir -p research/latest
           find research/latest -mindepth 1 -not -name '.gitkeep' -delete || true
           mkdir -p .ci-latex-tmp
 
-      - name: Build LaTeX into repo-local tmp
+      - name: Build LaTeX into repo-local tmp (xelatex+biber)
         uses: xu-cheng/latex-action@v3
         with:
           working_directory: research/latex
@@ -45,15 +48,15 @@ jobs:
           cp -f ".ci-latex-tmp/${{ env.PDF_NAME }}" "research/latest/research_${STAMP}_${SHORT_SHA}.pdf"
           rm -rf .ci-latex-tmp || true
 
-      - name: Commit PDF back to repo
+      - name: Commit PDF back to repo (keep only one)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add research/latest/*.pdf
+          git add -A research/latest
           if git diff --cached --quiet; then
             echo "No PDF changes to commit."
           else
-            git commit -m "chore: add compiled PDF [skip ci]"
+            git commit -m "chore: refresh latest PDF"
             git push
           fi
 

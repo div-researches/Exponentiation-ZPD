@@ -1,6 +1,9 @@
-\documentclass[fontsize=12pt, oneside, paper=a4]{scrreprt}
+\documentclass[12pt, oneside, a4paper]{report}
 
 \usepackage[margin=2.5cm]{geometry}
+
+\usepackage{setspace}
+\singlespacing
 
 \usepackage{fontspec}
 \setmainfont{Times New Roman}[
@@ -13,39 +16,38 @@
 ]
 
 \usepackage[main=latvian, english]{babel}
-
-
-\usepackage{varwidth}
-
-\KOMAoptions{titlepage=true}
-
-%TODO: check line spacing and font sizing standards
-\setkomafont{title}{\bfseries\large}
-\setkomafont{titlehead}{\normalsize}
-\setkomafont{subtitle}{\normalsize}
-\setkomafont{author}{\normalsize}
-\setkomafont{publishers}{\normalsize}
-
-%TODO: correct title structure and contents
-\titlehead{\centering Daugavpils~Iespēju~vidusskola}
-\title{Ātrās kāpināšanas algoritmu\\optimizācijas paņēmieni}
-\subtitle{Zinātniski pētnieciskais darbs datorzinātnē un informātikā}
-\author{%
-	\makebox[\textwidth][r]{%
-		\begin{varwidth}[t]{\textwidth}%
-			\raggedright
-			\textbf{Darba autori:} ~Iļja~Čubrevičs~un~Aigars~Plotiņš,~11.klase\\
-			\textbf{Darba vadītāja:} Olga~Macko\\
-			\textbf{Darba konsultante:} Jūlija~Kanto
-		\end{varwidth}%
-	}%
-}
-
-\date{}
-\publishers{Daugavpils,\enspace2026}
-
-
+	
+	
 \begin{document}
-\maketitle
+	
+   \begin{titlepage}
+      \thispagestyle{empty}
+		
+	  {\centering Daugavpils Iespēju vidusskola\par}
+		
+	  \vfill
+		
+	  {\centering
+		  {\bfseries\fontsize{16pt}{\baselineskip}\selectfont
+		     Ātrās kāpināšanas algoritmi un to optimizācijas paņēmieni\par}
+		  \vspace{\baselineskip}
+		  Zinātniski pētnieciskais darbs datorzinātnē un informātikā\par
+	  }
+		
+	  \vfill
+		
+      {\raggedleft
+         \textbf{Darba autori:} Aigars~Plotiņš, Iļja~Čubrevičs\\
+         \textbf{Darba vadītāja:} Olga~Macko\\
+         \textbf{Darba konsultante:} Jūlija~Kanto\par
+      }	
+  	
+	  \vfill
+		
+	  {\centering\raisebox{1cm}{Daugavpils,\enspace2026}\par}
+      	
+   \end{titlepage}
+
 \end{document}
+	
 
