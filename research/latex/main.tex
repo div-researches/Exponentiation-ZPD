@@ -15,11 +15,33 @@
    Ligatures=TeX
 ]
 
+\usepackage{url}
+
+\usepackage{unicode-math}
+\setmathfont{TeX Gyre Termes Math}
+
 \usepackage[main=latvian, english]{babel}
-	
+
+\usepackage{enumitem}
+
+\usepackage[unicode,hidelinks]{hyperref}
+
+\usepackage{fancyhdr}
+
 	
 \begin{document}
 	
+	\pagestyle{fancy}
+	\fancyhf{}
+	\fancyfoot[R]{\thepage}
+	\renewcommand{\headrulewidth}{0pt}
+	
+	\fancypagestyle{plain}{%
+		\fancyhf{}
+		\fancyfoot[R]{\thepage}
+		\renewcommand{\headrulewidth}{0pt}
+	}
+
    \begin{titlepage}
       \thispagestyle{empty}
 		
@@ -28,9 +50,9 @@
 	  \vfill
 		
 	  {\centering
-		  {\bfseries\fontsize{16pt}{\baselineskip}\selectfont
-		     Ātrās kāpināšanas algoritmi un to optimizācijas paņēmieni\par}
-		  \vspace{\baselineskip}
+		  {\bfseries\fontsize{16pt}{19.2pt}\selectfont
+		     ĀTRĀS KĀPINĀŠANAS ALGORITMI UN TO OPTIMIZĀCIJAS PAŅĒMIENI\par}
+		  \bigskip
 		  Zinātniski pētnieciskais darbs datorzinātnē un informātikā\par
 	  }
 		
@@ -48,6 +70,95 @@
       	
    \end{titlepage}
 
-\end{document}
-	
 
+
+\section*{\centering IEVADS}
+\addcontentsline{toc}{section}{Ievads}
+
+Kāpināšana ir aritmētiskā operācija, ko parasti pieraksta kā $x^n$, kur $x$ ir kāpināmais, $n$ -- kāpinātājs, bet iegūtais rezultāts -- pakāpe. 
+Ja $x$ ir naturāls skaitlis, kāpināšanu var pirmatnēji definēt kā kāpināmā lieluma $x$ atkārtotu reizināšanu ar sevi $n$ reizes~\hyperlink{Nykamp2020}{(Nykamp, 2020)}. 
+Šai definīcijai tieši atbilstošais triviālais pakāpes aprēķināšanas algoritms prasa $n-1$ reizināšanas operācijas, un tā laika sarežģītība ir $\mathcal{O}(n)$. 
+Praktiskajā skaitļošanā, kur kāpinātājs $n$ var saturēt simtiem vai pat tūkstošiem bitu, lineāra algoritma izmantošana kļūst neefektīva un bieži vien nepieņemama.
+
+Ātrās kāpināšanas algoritmi piedāvā paņēmienus naturālās pakāpes $x^n$ aprēķināšanai, izmantojot būtiski mazāku reizināšanas operāciju skaitu, nekā to paredz kāpināšanas definīcija. 
+Daudzi no šiem algoritmiem balstās uz tā, ka nav nepieciešams reizināt kāpināmo $x$ ar sevi $n$ reizes; tā vietā var reizināt jau iepriekš aprēķinātās pakāpes~\hyperlink{Shvets2015}{(Швец, 2015)}.
+
+Efektīva kāpināšana ir ārkārtīgi svarīga mūsdienu kriptogrāfijas attīstībai. 
+Ātrās kāpināšanas metodes ir plaši izmantojamas asimetriskajā kriptogrāfijā (angl.~\emph{asymmetric cryptography}), piemēram RSA~\hyperlink{RivestShamirAdleman1978}{(Rivest, Shamir, Adleman, 1978)}, 
+ElGamal~\hyperlink{ElGamal1985}{(ElGamal, 1985)} un Diffie--Hellman\\\hyperlink{DiffieHellman1976}{(Diffie, Hellman, 1976)} algoritmos, kuri paredz kāpināšanu ar lieliem rādītājiem.
+
+\bigskip
+
+{\setlength{\parindent}{0pt}
+	
+	\textbf{Pētījuma mērķis} ir teorētiski un empīriski izpētīt visvairāk izplatītus ātrās kāpināšanas algoritmus, to optimizācijas paņēmienus un fundamentālos ierobežojumus. 
+	
+	\smallskip
+	
+	Pētījuma mērķa sasniegšanai izvirzīti sekojoši \textbf{uzdevumi}:
+	\begin{enumerate}[itemsep=0pt, topsep=0pt, parsep=0pt, partopsep=0pt]
+		\item apkopot un sistematizēt literatūrā aprakstītās pieejas ātrai kāpināšanai;
+		\item teorētiski novērtēt šo pieeju efektivitāti, izmantojot matemātiskās analīzes metodes;
+		\item eksperimentāli pārbaudīt algoritmu veiktspēju dažādās ievadparametru klasēs;
+		\item analizēt izpētes procesā iegūtos rezultātus un sagatavot ieteikumus algoritma izvēlei dažādiem pielietojumu scenārijiem.
+	\end{enumerate}
+	
+	\smallskip
+	
+	\textbf{Pētījuma jautājums:} kā var paātrināt kāpināšanas operācijas izpildi un kādas ir šo optimizāciju fundamentālās robežas?
+	
+	\smallskip
+	
+	\textbf{Hipotēze:} optimālais kāpināšanas algoritms naturālai pakāpei $x^n$ atbilst īsākās aditīvās ķēdes konstruēšanas problēmai dotajam kāpinātājam $n$.
+	
+	\smallskip
+	
+	\textbf{Pētījuma metodes:} ...
+}
+
+
+\clearpage
+
+\section*{LITERATŪRAS UN INFORMĀCIJAS AVOTU SARAKSTS}
+\addcontentsline{toc}{section}{Literatūras un informācijas avotu saraksts}
+
+% Alfabētiskā secība pēc uzvārdiem, vispirms latīņu alfabēts, tad kirilica
+
+\noindent
+\hypertarget{DiffieHellman1976}{Diffie, W., Hellman, M.~E. (1976).
+	New directions in cryptography.
+	\textit{IEEE Transactions on Information Theory}, 22(6), 644--654.}
+
+\medskip
+
+\noindent
+\hypertarget{ElGamal1985}{ElGamal, T. (1985).
+	A public key cryptosystem and a signature scheme based on discrete logarithms.
+	\textit{IEEE Transactions on Information Theory}, 31(4), 469--472.}
+
+\medskip
+
+\noindent
+\hypertarget{Nykamp2020}{Nykamp, D. (2020).
+	Basic rules for exponentiation [tiešsaiste].
+	\textit{Math Insight}.
+	Pieejams:\\ 
+	\url{https://mathinsight.org/exponentiation\_basic\_rules}
+	[skatīts 03.11.2025.].}
+
+\medskip
+
+\noindent
+\hypertarget{RivestShamirAdleman1978}{Rivest, R.~L., Shamir, A., Adleman, L. (1978).
+	A method for obtaining digital signatures and public-key cryptosystems.
+	\textit{Communications of the ACM}, 21(2), 120--126.}
+
+\medskip
+
+\noindent
+\hypertarget{Shvets2015}{Швец, А.~Н. (2015).
+	Быстрое возведение в степень [tiešsaiste].
+	Pieejams:\\ \url{http://mech.math.msu.su/~shvetz/54/inf/perl-examples/PerlExamples_FastPower.xhtml}
+	[skatīts 13.11.2025.].}
+
+\end{document}
