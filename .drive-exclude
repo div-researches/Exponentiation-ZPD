@@ -1,5 +1,8 @@
 /.git/**
 /.github/**
+/.vscode/**
+/.ci-latex-tmp/**
+/research/latex/build/**
 /.drive-exclude
 /.gitignore
 /.gitattributes
