@@ -10,14 +10,14 @@
       "command": "latexmk",
       "args": [
         "-r",
-        ".latexmkrc",
+        "%DIR%/.latexmkrc",
         "%DOC_EXT%"
       ]
     }
   ],
   "latex-workshop.latex.recipes": [
     {
-      "name": "Build main.tex",
+      "name": "Build",
       "tools": ["latexmk"]
     }
   ]
