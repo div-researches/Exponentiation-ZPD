@@ -10,7 +10,7 @@ $aux_dir = 'build';
 
 $xelatex = 'xelatex -file-line-error -synctex=1 %O %S';
 
-$bibtex = 'biber %O %B';
+$biber = 'biber %O %B';
 
 $max_repeat  = 5;
 $diagnostics = 1;
