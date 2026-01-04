@@ -4,6 +4,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     latexmk \
     biber \
     texlive-xetex \
+    texlive-fonts-recommended \
     texlive-latex-extra \
     texlive-lang-european \
     texlive-lang-cyrillic \
