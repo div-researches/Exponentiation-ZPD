@@ -1,6 +1,7 @@
 /.git/**
 /.github/**
 /.vscode/**
+/.devcontainer/**
 /.ci-latex-tmp/**
 /research/latex/build/**
 /.drive-exclude
