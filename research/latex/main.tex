@@ -17,6 +17,8 @@
 
 \usepackage{url}
 
+\usepackage{amsmath,amssymb}
+
 \usepackage{unicode-math}
 \setmathfont{TeX Gyre Termes Math}
 
@@ -25,10 +27,31 @@
 \usepackage{enumitem}
 
 \usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl}
 
 \usepackage{fancyhdr}
 
-	
+\setcounter{tocdepth}{3} % Depth of toc
+
+\renewcommand{\thesection}{\arabic{section}.}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}.}
+\renewcommand{\thesubsubsection}{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}.}
+
+\usepackage{titlesec}
+
+\newcommand{\headingfont}{\normalfont\bfseries\fontsize{14}{16}\selectfont\filcenter}
+
+\titleformat{\section}      [block]{\headingfont}{\thesection}{1em}{}
+\titleformat{\subsection}   [block]{\headingfont}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}[block]{\headingfont}{\thesubsubsection}{1em}{}
+
+% maybe delete
+\titleformat{\paragraph}    [block]{\headingfont}{\theparagraph}{1em}{}
+\titleformat{\subparagraph} [block]{\headingfont}{\thesubparagraph}{1em}{}
+
+
+
+
 \begin{document}
 	
 	\pagestyle{fancy}
@@ -72,7 +95,7 @@
 
 
 
-\section*{\centering IEVADS}
+\section*{IEVADS}
 \addcontentsline{toc}{section}{Ievads}
 
 Kāpināšana ir aritmētiskā operācija, ko parasti pieraksta kā $x^n$, kur $x$ ir kāpināmais, $n$ -- kāpinātājs, bet iegūtais rezultāts -- pakāpe. 
@@ -116,6 +139,46 @@ ElGamal~\hyperlink{ElGamal1985}{(ElGamal, 1985)} un Diffie--Hellman\\\hyperlink{
 	\textbf{Pētījuma metodes:} ...
 }
 
+\clearpage
+\section{BINĀRĀS KĀPINĀŠANAS ALGORITMS}
+\subsection{Algoritma ideja}
+
+Var ievērot, ka jebkuram skaitlim $a$ un $n$ ir spēkā identitāte, kas izriet no reizināšanas asociativitātes:
+\begin{equation*}
+	a^n = (a^{n/2})^2 = a^{n/2} \cdot a^{n/2}
+\end{equation*}
+
+Ja $n$ ir pāra skaitlis, $x^n$ var viegli reducēt līdz pakāpei ar divreiz mazāku rādītāju ($n'=\frac{n}{2}$) un kāpināt to kvadrātā, veicot vienu reizināšanas operāciju.
+
+\smallskip
+
+Sekojoši, ja $n$ ir divnieka pakāpe $(n = 2^k)$, tad, lai aprēķinātu $x^n$, pietiek $k$ reizes kāpināt $x$ kvadrātā, veicot tikai $k$ reizinājumus, nevis $2^k$:
+\begin{equation*}
+	\left\{
+		\begin{aligned}
+			a_0 &= x\\
+			a_k &= (a_{k-1})^2, \quad k \ge 1
+		\end{aligned}
+	\right.
+		\qquad
+		\forall k \ge 0:\; a_k = x^{2^k}
+\end{equation*}
+
+Ja $n$ -- nepāra, ir spēkā $x^n = x \cdot x^{n-1}$, kur $n-1$ jau ir pāra skaitlis.
+
+\bigskip
+
+Var apvienot iepriekš minētos novērojumus vispārīgajam gadījumam:
+\begin{equation*}
+	x^n =
+	\begin{cases}
+		x(x^2)^{(n-1)/2}, \quad & \text{ja $n$ -- nepāra}\\
+		(x^2)^{n/2},      \quad & \text{ja $n$ -- pāra}\\
+		1,                \quad & \text{ja $n=0$}
+	\end{cases}
+\end{equation*}
+
+
 
 \clearpage
 
@@ -124,41 +187,41 @@ ElGamal~\hyperlink{ElGamal1985}{(ElGamal, 1985)} un Diffie--Hellman\\\hyperlink{
 
 % Alfabētiskā secība pēc uzvārdiem, vispirms latīņu alfabēts, tad kirilica
 
-\noindent
-\hypertarget{DiffieHellman1976}{Diffie, W., Hellman, M.~E. (1976).
-	New directions in cryptography.
-	\textit{IEEE Transactions on Information Theory}, 22(6), 644--654.}
 
-\medskip
+{\setlength{\parindent}{0pt}
 
-\noindent
-\hypertarget{ElGamal1985}{ElGamal, T. (1985).
-	A public key cryptosystem and a signature scheme based on discrete logarithms.
-	\textit{IEEE Transactions on Information Theory}, 31(4), 469--472.}
+	\hypertarget{DiffieHellman1976}{Diffie, W., Hellman, M.~E. (1976).
+		New directions in cryptography.
+		\textit{IEEE Transactions on Information Theory}, 22(6), 644--654.}
 
-\medskip
+	\medskip
 
-\noindent
-\hypertarget{Nykamp2020}{Nykamp, D. (2020).
-	Basic rules for exponentiation [tiešsaiste].
-	\textit{Math Insight}.
-	Pieejams:\\ 
-	\url{https://mathinsight.org/exponentiation\_basic\_rules}
-	[skatīts 03.11.2025.].}
+	\hypertarget{ElGamal1985}{ElGamal, T. (1985).
+		A public key cryptosystem and a signature scheme based on discrete logarithms.
+		\textit{IEEE Transactions on Information Theory}, 31(4), 469--472.}
 
-\medskip
+	\medskip
 
-\noindent
-\hypertarget{RivestShamirAdleman1978}{Rivest, R.~L., Shamir, A., Adleman, L. (1978).
-	A method for obtaining digital signatures and public-key cryptosystems.
-	\textit{Communications of the ACM}, 21(2), 120--126.}
+	\hypertarget{Nykamp2020}{Nykamp, D. (2020).
+		Basic rules for exponentiation [tiešsaiste].
+		\textit{Math Insight}.
+		Pieejams:\\ 
+		\url{https://mathinsight.org/exponentiation\_basic\_rules}
+		[skatīts 03.11.2025.].}
 
-\medskip
+	\medskip
 
-\noindent
-\hypertarget{Shvets2015}{Швец, А.~Н. (2015).
-	Быстрое возведение в степень [tiešsaiste].
-	Pieejams:\\ \url{http://mech.math.msu.su/~shvetz/54/inf/perl-examples/PerlExamples_FastPower.xhtml}
-	[skatīts 13.11.2025.].}
+	\hypertarget{RivestShamirAdleman1978}{Rivest, R.~L., Shamir, A., Adleman, L. (1978).
+		A method for obtaining digital signatures and public-key cryptosystems.
+		\textit{Communications of the ACM}, 21(2), 120--126.}
+
+	\medskip
+
+	\hypertarget{Shvets2015}{Швец, А.~Н. (2015).
+		Быстрое возведение в степень [tiešsaiste].
+		Pieejams:\\ \url{http://mech.math.msu.su/~shvetz/54/inf/perl-examples/PerlExamples_FastPower.xhtml}
+		[skatīts 13.11.2025.].}
+
+}
 
 \end{document}
