@@ -48,8 +48,13 @@
 % maybe delete
 \titleformat{\paragraph}    [block]{\headingfont}{\theparagraph}{1em}{}
 \titleformat{\subparagraph} [block]{\headingfont}{\thesubparagraph}{1em}{}
-
-
+\usepackage[ruled,vlined]{algorithm2e}
+%\SetAlFnt{\small}
+%\SetAlCapFnt{\normalsize}
+%\SetAlCapNameFnt{\normalsize}
+\makeatletter
+\renewcommand{\algocf@captiontext}[2]{#2}
+\makeatother
 
 
 \begin{document}
@@ -174,11 +179,33 @@ Tādējādi, var apvienot iepriekš minētos novērojumus vispārīgajam gadīju
 	\begin{cases}
 		x(x^2)^{(n-1)/2}, \quad & \text{ja $n$ -- nepāra}\\
 		(x^2)^{n/2},      \quad & \text{ja $n$ -- pāra}\\
-		1,                \quad & \text{ja $n=0$}
+		1,                \quad & \text{ja $n = 0$}
 	\end{cases}
 \end{equation*}
 
+\begin{algorithm}[h]
+	\caption{Iegūtā izteiksme ļauj tieši formulēt rekursīvu binārās kāpināšanas algoritmu:}
+	\LinesNotNumbered
+	\SetAlgoVlined
+	\SetKwFunction{BinPow}{BinPow}
+	\SetKwInput{KwData}{Dati}
+	\SetKwInput{KwResult}{Rezultāts}
+	\SetKwProg{Fn}{Funkcija}{}{end}
+	\KwData{$x,\; n \ge 0$}
+	\KwResult{$x^n$}
 
+	\Fn{\BinPow{$x,n$}}{
+		\If{$n=0$}{
+			\KwRet $1$\;
+		}
+		\uElseIf{$n$ is even}{
+			\KwRet \BinPow{$x\cdot x,\; n/2$}\;
+		}
+		\Else{
+			\KwRet $x\cdot$ \BinPow{$x\cdot x,\; (n-1)/2$}\;
+		}
+	}
+\end{algorithm}
 
 
 \clearpage
