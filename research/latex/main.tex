@@ -143,6 +143,10 @@ ElGamal~\hyperlink{ElGamal1985}{(ElGamal, 1985)} un Diffie--Hellman\\\hyperlink{
 \section{BINĀRĀS KĀPINĀŠANAS ALGORITMS}
 \subsection{Algoritma ideja}
 
+Pieņemsim, ka ir nepieciešams aprēķināt $x^8$. Var vienkārši sākt ar x un $8$ reizes reizināt to ar x. Taču to pašu rezultātu var iegūt tikai ar četrām reizināšanas operācijām, ja vairākas reizes kāpina kvadrātā iegūto rezultātu, secīgi aprēķinot $x^2$, $x^4$, $x^8$, $x^{16}$.
+
+\bigskip
+
 Var ievērot, ka jebkuram skaitlim $a$ un $n$ ir spēkā identitāte, kas izriet no reizināšanas asociativitātes:
 \begin{equation*}
 	a^n = (a^{n/2})^2 = a^{n/2} \cdot a^{n/2}
@@ -151,7 +155,6 @@ Var ievērot, ka jebkuram skaitlim $a$ un $n$ ir spēkā identitāte, kas izriet
 Ja $n$ ir pāra skaitlis, $x^n$ var viegli reducēt līdz pakāpei ar divreiz mazāku rādītāju ($n'=\frac{n}{2}$) un kāpināt to kvadrātā, veicot vienu reizināšanas operāciju.
 
 \smallskip
-
 Sekojoši, ja $n$ ir divnieka pakāpe $(n = 2^k)$, tad, lai aprēķinātu $x^n$, pietiek $k$ reizes kāpināt $x$ kvadrātā, veicot tikai $k$ reizinājumus, nevis $2^k$:
 \begin{equation*}
 	\left\{
@@ -164,11 +167,8 @@ Sekojoši, ja $n$ ir divnieka pakāpe $(n = 2^k)$, tad, lai aprēķinātu $x^n$,
 		\forall k \ge 0:\; a_k = x^{2^k}
 \end{equation*}
 
-Ja $n$ -- nepāra, ir spēkā $x^n = x \cdot x^{n-1}$, kur $n-1$ jau ir pāra skaitlis.
-
-\bigskip
-
-Var apvienot iepriekš minētos novērojumus vispārīgajam gadījumam:
+Tomēr, ja $n$ -- nepāra, var ievērot, ka ir spēkā $x^n = x \cdot x^{n-1}$, kur $n-1$ jau ir pāra skaitlis.
+Tādējādi, var apvienot iepriekš minētos novērojumus vispārīgajam gadījumam: 
 \begin{equation*}
 	x^n =
 	\begin{cases}
@@ -177,6 +177,7 @@ Var apvienot iepriekš minētos novērojumus vispārīgajam gadījumam:
 		1,                \quad & \text{ja $n=0$}
 	\end{cases}
 \end{equation*}
+
 
 
 
