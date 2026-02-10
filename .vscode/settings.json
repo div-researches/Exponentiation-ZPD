@@ -1,25 +1,32 @@
 {
-  "latex-workshop.latex.autoBuild.run": "never",
-  "latex-workshop.view.pdf.viewer": "tab",
+	"latex-workshop.latex.autoBuild.run": "never",
+	"latex-workshop.view.pdf.viewer": "tab",
 
-  "latex-workshop.latex.outDir": "%DIR%/build",
+	"latex-workshop.latex.outDir": "%DIR%/build",
 
-  "latex-workshop.latex.tools": [
-    {
-      "name": "latexmk",
-      "command": "latexmk",
-      "args": [
-        "-r",
-        "%DIR%/.latexmkrc",
-        "%DOC_EXT%"
-      ]
-    }
-  ],
-  "latex-workshop.latex.recipes": [
-    {
-      "name": "Build",
-      "tools": ["latexmk"]
-    }
-  ]
+	"latex-workshop.latex.tools": [
+		{
+			"name": "latexmk",
+			"command": "latexmk",
+			"args": ["-r", "%DIR%/.latexmkrc", "%DOC_EXT%"]
+		}
+	],
+	"latex-workshop.latex.recipes": [
+		{
+			"name": "Build",
+			"tools": ["latexmk"]
+		}
+	],
+	"cSpell.words": [
+		"asociativitātes",
+		"Čubrevičs",
+		"Diffie",
+		"Gamal",
+		"ievadparametru",
+		"Iļja",
+		"Kanto",
+		"kirilica",
+		"Macko",
+		"Plotiņš"
+	]
 }
-

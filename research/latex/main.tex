@@ -208,6 +208,34 @@ Tādējādi, var apvienot iepriekš minētos novērojumus vispārīgajam gadīju
 	}
 \end{algorithm}
 
+Tā kā ik pēc diviem pārejas soļiem $n$ garantēti samazinās vismaz divas reizes, līdz brīdim, kad iegūstam $n=0$, kopējais pāreju skaits nepārsniegs $2\cdot \log_2 n$. Katrs pārejas solis prasa tieši vienu reizināšanas operāciju, tādēļ iegūstam algoritmu, kuram nepieciešamas $\mathcal{O}(\log n)$ reizināšanas operācijas.
+
+
+\clearpage
+
+Precīzu reizināšanas operāciju skaitu, kas jāveic, lai kāpinātu atbilstoši aprakstītajai rekursīvajai procedūrai, var aprēķināt pēc formulas $\mu_n = \zeta_n + 2\varepsilon_n - 2$, kur $\zeta_n$ un $\varepsilon_n$ ir attiecīgi nuļļu un vieninieku skaits skaitļa binārajā pierakstā. Šis lielums aug ļoti lēni, ko apliecina tabula:
+
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{|c|c|}
+\hline
+n & \mu_n\\
+\hline
+             1  & 0\\
+    1\times 10  & 4\\
+1\times 10^{2}  & 8\\
+1\times 10^{3}  & 14\\
+1\times 10^{4}  & 17\\
+1\times 10^{5}  & 21\\
+1\times 10^{6}  & 25\\
+1\times 10^{7}  & 30\\
+1\times 10^{8}  & 37\\
+1\times 10^{9}  & 41\\
+1\times 10^{10} & 43\\
+\hline
+\end{array}
+\]
+
 
 \clearpage
 
