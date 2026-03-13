@@ -31,6 +31,8 @@
 
 \usepackage{fancyhdr}
 
+\usepackage{enumitem}
+
 \setcounter{tocdepth}{3} % Depth of toc
 
 \renewcommand{\thesection}{\arabic{section}.}
@@ -149,7 +151,8 @@ ElGamal~\hyperlink{ElGamal1985}{(ElGamal, 1985)} un Diffie--Hellman\\\hyperlink{
 \section{BINĀRĀS KĀPINĀŠANAS ALGORITMS}
 \subsection{Algoritma ideja}
 
-Pieņemsim, ka ir nepieciešams aprēķināt $x^8$. Var vienkārši sākt ar x un $8$ reizes reizināt to ar x. Taču to pašu rezultātu var iegūt tikai ar četrām reizināšanas operācijām, ja vairākas reizes kāpina kvadrātā iegūto rezultātu, secīgi aprēķinot $x^2$, $x^4$, $x^8$, $x^{16}$.
+Pieņemsim, ka ir nepieciešams aprēķināt $x^8$. Var vienkārši sākt ar x un $8$ reizes reizināt to ar x. 
+Taču to pašu rezultātu var iegūt tikai ar četrām reizināšanas operācijām, ja vairākas reizes kāpina kvadrātā iegūto rezultātu, secīgi aprēķinot $x^2$, $x^4$, $x^8$, $x^{16}$.
 
 \bigskip
 
@@ -208,33 +211,98 @@ Tādējādi, var apvienot iepriekš minētos novērojumus vispārīgajam gadīju
 	}
 \end{algorithm}
 
-Tā kā ik pēc diviem pārejas soļiem $n$ garantēti samazinās vismaz divas reizes, līdz brīdim, kad iegūstam $n=0$, kopējais pāreju skaits nepārsniegs $2\cdot \log_2 n$. Katrs pārejas solis prasa tieši vienu reizināšanas operāciju, tādēļ iegūstam algoritmu, kuram nepieciešamas $\mathcal{O}(\log n)$ reizināšanas operācijas.
+Tā kā ik pēc diviem pārejas soļiem $n$ garantēti samazinās vismaz divas reizes, līdz brīdim, kad iegūstam $n=0$, kopējais pāreju skaits nepārsniegs $2\cdot \log_2 n$. 
+Katrs pārejas solis prasa tieši vienu reizināšanas operāciju, tādēļ iegūstam algoritmu, kuram nepieciešamas $\mathcal{O}(\log n)$ reizināšanas operācijas.
 
 
 \clearpage
 
-Precīzu reizināšanas operāciju skaitu, kas jāveic, lai kāpinātu atbilstoši aprakstītajai rekursīvajai procedūrai, var aprēķināt pēc formulas $\mu_n = \zeta_n + 2\varepsilon_n - 2$, kur $\zeta_n$ un $\varepsilon_n$ ir attiecīgi nuļļu un vieninieku skaits skaitļa binārajā pierakstā. Šis lielums aug ļoti lēni, ko apliecina tabula:
+Precīzu reizināšanas operāciju skaitu, kas jāveic, lai kāpinātu atbilstoši aprakstītajai rekursīvajai procedūrai, var aprēķināt pēc formulas $\mu_n = \zeta_n + 2\varepsilon_n - 2$, 
+kur $\zeta_n$ un $\varepsilon_n$ ir attiecīgi nuļļu un vieninieku skaits skaitļa binārajā pierakstā. Šis lielums aug ļoti lēni, ko apliecina tabula:
 
-\[
-\renewcommand{\arraystretch}{1.2}
-\begin{array}{|c|c|}
-\hline
-n & \mu_n\\
-\hline
-             1  & 0\\
-    1\times 10  & 4\\
-1\times 10^{2}  & 8\\
-1\times 10^{3}  & 14\\
-1\times 10^{4}  & 17\\
-1\times 10^{5}  & 21\\
-1\times 10^{6}  & 25\\
-1\times 10^{7}  & 30\\
-1\times 10^{8}  & 37\\
-1\times 10^{9}  & 41\\
-1\times 10^{10} & 43\\
-\hline
-\end{array}
-\]
+
+\begin{equation*}
+	\renewcommand{\arraystretch}{1.2}
+	\begin{array}{|c|c|}
+		\hline
+		n & \mu_n\\
+		\hline
+					1  & 0\\
+			1\times 10  & 4\\
+		1\times 10^{2}  & 8\\
+		1\times 10^{3}  & 14\\
+		1\times 10^{4}  & 17\\
+		1\times 10^{5}  & 21\\
+		1\times 10^{6}  & 25\\
+		1\times 10^{7}  & 30\\
+		1\times 10^{8}  & 37\\
+		1\times 10^{9}  & 41\\
+		1\times 10^{10} & 43\\
+		\hline
+	\end{array}
+\end{equation*}
+
+\bigskip
+\subsection{Shēma ``no kreisās uz labo''}
+
+Iepriekš izklāstītās idejas kopumā ir attiecināmas uz jebkuru kāpinātāja $n$ vērtību, aplūkojot tā bināro pierakstu.
+
+\smallskip
+Par ātrās kāpināšanas pamata algoritmu tiek uzskatīta shēma ``no kreisās uz labo''. 
+Tā savu nosaukumu ieguvusi tādēļ, ka kāpinātāja biti tiek aplūkoti virzienā no kreisās uz labo, proti, no vecākās kārtas bita uz jaunākās kārtas bitu.
+
+\smallskip
+Pieņemsim, ka
+\begin{equation*}
+	\begin{aligned}
+		&n=(\overline{m_km_{k-1}\ldots m_1m_0})_2
+		\text{ -- kāpinātāja $n$ binārais pieraksts, tas ir,}\\
+		&n=m_k\cdot 2^k+m_{k-1}\cdot 2^{k-1}+\cdots+m_1\cdot 2+m_0
+	\end{aligned}
+\end{equation*}
+
+kur $m_k=1$, $m_i\in\{0,1\}$. Tad
+\begin{equation*}
+	x^{(\overline{m_k\ldots m_i})_2}=\bigl(x^{(\overline{m_k\ldots m_{i+1}})_2}\bigr)^2 \cdot x^{m_i},
+	\quad i=k-1,\ldots,0.
+\end{equation*}
+
+\smallskip
+Algoritma izpildes gaitu, izmantojot šo shēmu, var raksturot šādi:
+
+
+\begin{enumerate}[itemsep=1pt, topsep=1pt]
+    \item Kāpinātāju $n$ izsaka binārajā skaitīšanas sistēmā;
+    \item Ja $m_i=1$, tad pašreizējo starprezultātu kāpina kvadrātā un pēc tam reizina ar $x$;\\ 
+	ja $m_i=0$, tad starprezultātu nepieciešams tikai kāpināt kvadrātā. Indekss $i$ mainās no $k-1$ līdz $0$.
+\end{enumerate}
+
+\clearpage
+
+\begin{algorithm}[h]
+	\caption{Shēmas ``no kreisās uz labo'' iteratīvs algoritms}
+	\LinesNotNumbered
+	\SetAlgoVlined
+	\SetKwInput{KwData}{Dati}
+	\SetKwInput{KwResult}{Rezultāts}
+	\SetKw{KwDownTo}{down to}
+	\KwData{$x,\; n=(\overline{m_km_{k-1}\ldots m_1m_0})_2,\; n\ge 0$}
+	\KwResult{$x^n$}
+
+	\If{$n=0$}{
+		\KwRet $1$\;
+	}
+	$y\gets x$\;
+	\For{$i\gets k-1$ \KwDownTo $0$}{
+		$y\gets y^2$\;
+		\If{$m_i=1$}{
+			$y\gets y\cdot x$\;
+		}
+	}
+	\KwRet $y$\;
+\end{algorithm}
+
+\subsection{Shēma ``no labās uz kreiso''}
 
 
 \clearpage
