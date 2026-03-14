@@ -251,7 +251,7 @@ Iepriekš izklāstītās idejas kopumā ir attiecināmas uz jebkuru kāpinātāj
 Par ātrās kāpināšanas pamata algoritmu tiek uzskatīta shēma ``no kreisās uz labo''. 
 Tā savu nosaukumu ieguvusi tādēļ, ka kāpinātāja biti tiek aplūkoti virzienā no kreisās uz labo, proti, no vecākās kārtas bita uz jaunākās kārtas bitu.
 
-\smallskip
+\bigskip
 Pieņemsim, ka
 \begin{equation*}
 	\begin{aligned}
@@ -280,7 +280,7 @@ Algoritma izpildes gaitu, izmantojot šo shēmu, var raksturot šādi:
 \clearpage
 
 \begin{algorithm}[h]
-	\caption{Shēmas ``no kreisās uz labo'' iteratīvs algoritms}
+	\caption{Shēmas ``no kreisās uz labo'' binārās kāpināšanas algoritms}
 	\LinesNotNumbered
 	\SetAlgoVlined
 	\SetKwInput{KwData}{Dati}
@@ -302,8 +302,67 @@ Algoritma izpildes gaitu, izmantojot šo shēmu, var raksturot šādi:
 	\KwRet $y$\;
 \end{algorithm}
 
+Šo algoritmu var saistīt ar Hornera shēmu. Precīzāk, lieluma $x^n$ aprēķināšana ir analoģiska polinoma $\sum_{i=0}^{k} m_iX^i$
+vērtības aprēķināšanai pie $X=2$, izmantojot Hornera shēmu.
+
 \subsection{Shēma ``no labās uz kreiso''}
 
+Šajā shēmā atšķirībā no shēmas «no kreisās uz labo» pakāpes rādītāja biti tiek aplūkoti no mazāk nozīmīgā uz nozīmīgāko.
+
+\bigskip
+Pieņemsiь, ka kāpinātāja $n$ binārais attēlojums ir:
+\begin{equation*}
+    n=\sum_{i=0}^{k-1} m_i 2^i
+\end{equation*}
+
+Šādā pierakstā skaitļa $n$ garums ir $k$ biti, $m_i$ var pieņemt vērtību $0$ vai $1$ pie jebkura $i$, kur $0 \leq i < k$. Pēc definīcijas $m_{k-1}=1$.
+
+\smallskip
+Tad lielumu $x^n$ var izteikt šādi:
+\begin{equation*}
+    x^n=x^{\left(\sum_{i=0}^{k-1} m_i 2^i\right)}
+    =\prod_{i=0}^{k-1} x^{m_i 2^i}
+\end{equation*}
+
+\smallskip
+Tadējādi algoritma izpildes secība būs sekojoša:
+
+\begin{enumerate}[itemsep=1pt, topsep=1pt]
+    \item Kāpinātāju $n$ izsaka binārajā skaitīšanas sistēmā.
+    \item Palīgmainīgajam $z$ piešķir vērtību $x$.
+    \item Ja $m_i=1$, tad pašreizējo starprezultātu reizina ar $z$, bet pašu skaitli $z$ kāpina kvadrātā. Ja $m_i=0$, tad nepieciešams tikai kāpināt $z$ kvadrātā. Turklāt indekss $i$, atšķirībā no shēmas ``no kreisās uz labo'', mainās no $0$ līdz $k-1$ ieskaitot.
+\end{enumerate}
+
+
+\clearpage
+
+\begin{algorithm}[h]
+	\caption{Shēmas ``no labās uz kreiso'' binārās kāpināšanas algoritms}
+	\LinesNotNumbered
+	\SetAlgoVlined
+	\SetKwInput{KwData}{Dati}
+	\SetKwInput{KwResult}{Rezultāts}
+
+	\KwData{$x,\; n=(\overline{m_{k-1}m_{k-2}\ldots m_1m_0})_2,\; n\ge 0$}
+	\KwResult{$x^n$}
+
+	\If{$n=0$}{
+		\KwRet $1$\;
+	}
+	$y\gets 1$\;
+	$z\gets x$\;
+	\For{$i\gets 0$ \KwTo $k-1$}{
+		\If{$m_i=1$}{
+			$y\gets y\cdot z$\;
+		}
+		$z\gets z^2$\;
+	}
+	\KwRet $y$\;
+\end{algorithm}
+
+Šo algoritmu 1427.~gadā formulēja persiešu matemātiķis al-Kāšī (\textit{al-Kāshī}). Vienlaikus šī shēma ir cieši saistīta ar senu reizināšanas paņēmienu, ko ēģiptiešu matemātiķi izmantoja jau ap 2000.~gadu p.m.ē. 
+Patiešām, ja algoritmā darbību $y\gets y\cdot z$ aizstāj ar saskaitīšanu $y\gets y+z$, bet kāpināšanu kvadrātā $z\gets z^2$ -- ar dubultošanu $z\gets z+z$, turklāt sākumā pieņemot $y=0$ nevis $y=1$, tad tā pati procedūra dod reizinājumu $nx$. 
+Līdz ar to ātrās kāpināšanas shēmu ``no labās uz kreiso'' var interpretēt kā dabisku minētā reizināšanas paņēmiena vispārinājumu.
 
 \clearpage
 
