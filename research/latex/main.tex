@@ -50,7 +50,8 @@
 % maybe delete
 \titleformat{\paragraph}    [block]{\headingfont}{\theparagraph}{1em}{}
 \titleformat{\subparagraph} [block]{\headingfont}{\thesubparagraph}{1em}{}
-\usepackage[ruled,vlined]{algorithm2e}
+\usepackage[ruled,vlined]{algorithm2e}\titleformat{\subsubsection}[block]{\headingfont}{\thesubsubsection}{1em}{}
+
 %\SetAlFnt{\small}
 %\SetAlCapFnt{\normalsize}
 %\SetAlCapNameFnt{\normalsize}
@@ -363,6 +364,7 @@ Tadējādi algoritma izpildes secība būs sekojoša:
 Šo algoritmu 1427.~gadā formulēja persiešu matemātiķis al-Kāšī (\textit{al-Kāshī}). Vienlaikus šī shēma ir cieši saistīta ar senu reizināšanas paņēmienu, ko ēģiptiešu matemātiķi izmantoja jau ap 2000.~gadu p.m.ē. 
 Patiešām, ja algoritmā darbību $y\gets y\cdot z$ aizstāj ar saskaitīšanu $y\gets y+z$, bet kāpināšanu kvadrātā $z\gets z^2$ -- ar dubultošanu $z\gets z+z$, turklāt sākumā pieņemot $y=0$ nevis $y=1$, tad tā pati procedūra dod reizinājumu $nx$. 
 Līdz ar to ātrās kāpināšanas shēmu ``no labās uz kreiso'' var interpretēt kā dabisku minētā reizināšanas paņēmiena vispārinājumu.
+
 
 \clearpage
 
