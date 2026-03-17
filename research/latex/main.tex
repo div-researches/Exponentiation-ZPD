@@ -360,7 +360,9 @@ Tadējādi algoritma izpildes secība būs sekojoša:
 		\If{$m_i=1$}{
 			$y\gets y\cdot z$\;
 		}
-		$z\gets z^2$\;
+		\If{$i<k-1$}{
+			$z\gets z^2$\;
+		}
 	}
 	\KwRet $y$\;
 \end{algorithm}
@@ -372,7 +374,7 @@ Līdz ar to ātrās kāpināšanas shēmu ``no labās uz kreiso'' var interpret�
 \bigskip
 \subsection{Bināro algoritmu efektivitātes salīdzinājums}
 
-Aprēķināsim $x^{173}$. $173=(10101101)_2$, tādēļ bitu skaits kāpinātājā ir $k=8$.
+Aprēķināsim $x^{173}$. $173=(10101101)_2$, tādēļ bitu skaits kāpinātājā $k=8$.
 
 \smallskip
 \begin{center}
@@ -405,12 +407,40 @@ $y$   & $x$ & $x$ & $x^5$ & $x^{13}$ & $x^{13}$ & $x^{45}$ & $x^{45}$ & $x^{173}
 \end{center}
 \smallskip
 
-Kāpināšanu kvadrātā skaits abiem algoritmiem ir vienāds un sakrīt ar skaitļa $n$ binārā pieraksta garumu, tas ir, ar $k\sim \lg n$.
+Tā kā kāpinātāja $n$ binārais pieraksts satur $k$ bitus, tad
+\[
+2^{k-1}\le n<2^k,
+\]
+un tāpēc
+\[
+k=\lfloor \log_2 n \rfloor+1.
+\]
 
-Savukārt nepieciešamo reizināšanu skaits tieši atkarīgs no $\nu(n)$, tas ir, no skaitļa $n$ Haminga svara, proti, no vieninieku skaita skaitļa $n$ binārajā pierakstā. Vidēji ir nepieciešamas $\frac{1}{2}\lg n$ reizināšanas.
+Abās binārajās shēmās katram bitam, izņemot vecāko, atbilst viena kāpināšana kvadrātā, tādēļ šo operāciju skaits ir
+\[
+k-1=\lfloor \log_2 n \rfloor.
+\]
 
+Ja ar $\nu(n)$ apzīmē skaitļa $n$ Haminga svaru (\textit{Hamming weight}), tas ir, vieninieku skaitu tā binārajā pierakstā, tad shēmai ``no kreisās uz labo'' kopējais operāciju skaits ir
+\[
+\lfloor \log_2 n \rfloor+\nu(n)-1,
+\]
+bet shēmai ``no labās uz kreiso''
+\[
+\lfloor \log_2 n \rfloor+\nu(n).
+\]
 
-\clearpage
+Ja $n$ aplūko kā nejaušu $k$ bitu skaitli, tad
+\[
+\mathbb{E}\,\nu(n)=\frac{k+1}{2},
+\]
+tāpēc abu bināro shēmu vidējais darbību skaits ir aptuveni proporcionāls $k$, tas ir,
+\[
+\mathcal{O}(\log_2 n).
+\]
+
+Jāuzsver, ka šie novērtējumi raksturo operāciju skaitu, nevis tiešo izpildes laiku. Praktisko efektivitāti ietekmē arī realizācijas piesaistes izmaksas un tas, vai reizināšana notiek ar fiksētu kāpināmo vai ar diviem mainīgiem starprezultātiem.
+
 \section{ĀTRĀS KĀPINĀŠANAS ALGORITMU FUNDAMENTĀLIE IEROBEŽOJUMI}
 
 \clearpage
