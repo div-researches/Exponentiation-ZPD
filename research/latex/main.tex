@@ -405,41 +405,46 @@ $y$   & $x$ & $x$ & $x^5$ & $x^{13}$ & $x^{13}$ & $x^{45}$ & $x^{45}$ & $x^{173}
 \hline
 \end{tabular}
 \end{center}
-\smallskip
+\bigskip
 
-Tā kā kāpinātāja $n$ binārais pieraksts satur $k$ bitus, tad
-\[
-2^{k-1}\le n<2^k,
-\]
-un tāpēc
-\[
-k=\lfloor \log_2 n \rfloor+1.
-\]
+Aplūkotais piemērs motivē pāriet pie abu shēmu salīdzinājuma vispārīgā veidā. Pieņemsim, ka kāpinātāja $n$ binārais pieraksts satur $k$ bitus, un ar $\varepsilon$ apzīmēsim vieninieku skaitu šajā pierakstā. 
+Tad $k=\lfloor \log_2 n \rfloor+1$.
 
-Abās binārajās shēmās katram bitam, izņemot vecāko, atbilst viena kāpināšana kvadrātā, tādēļ šo operāciju skaits ir
-\[
-k-1=\lfloor \log_2 n \rfloor.
-\]
+\medskip
+Abos algoritmos katram bitam, izņemot vecāko, atbilst viena kāpināšanas kvadrātā darbība, tādēļ šo darbību skaits ir
+$k-1$.
 
-Ja ar $\nu(n)$ apzīmē skaitļa $n$ Haminga svaru (\textit{Hamming weight}), tas ir, vieninieku skaitu tā binārajā pierakstā, tad shēmai ``no kreisās uz labo'' kopējais operāciju skaits ir
+\medskip
+Savukārt papildu reizināšanas darbība tiek veikta tikai tajos soļos, kuros attiecīgais bits ir vienāds ar $1$, ja netiek skaitīta ne sākumvērtības piešķiršana, ne arī triviāla reizināšana ar $1$. Tāpēc papildu reizināšanas darbību skaits abos gadījumos ir
+$\varepsilon-1$.
+
+
+Tādējādi iegūstam  
 \[
-\lfloor \log_2 n \rfloor+\nu(n)-1,
-\]
-bet shēmai ``no labās uz kreiso''
-\[
-\lfloor \log_2 n \rfloor+\nu(n).
+T_{L\to R}=T_{R\to L}=(k-1)+(\varepsilon-1)=k+\varepsilon-2
+=\lfloor \log_2 n \rfloor+\varepsilon-1.
 \]
 
-Ja $n$ aplūko kā nejaušu $k$ bitu skaitli, tad
+Var redzēt, ka no elementāro darbību skaita viedokļa abi binārie algoritmi ir ekvivalenti.
+
+\bigskip
+Vidējā gadījumā var pieņemt, ka, fiksējot $k$-bitu kāpinātāja vecāko bitu, pārējie $k-1$ biti ar vienādu varbūtību ir $0$ vai $1$. Tādā gadījumā vieninieku skaita matemātiskā cerība ir
 \[
-\mathbb{E}\,\nu(n)=\frac{k+1}{2},
-\]
-tāpēc abu bināro shēmu vidējais darbību skaits ir aptuveni proporcionāls $k$, tas ir,
-\[
-\mathcal{O}(\log_2 n).
+\mathbb{E}[\varepsilon]=1+\frac{k-1}{2}=\frac{k+1}{2}.
 \]
 
-Jāuzsver, ka šie novērtējumi raksturo operāciju skaitu, nevis tiešo izpildes laiku. Praktisko efektivitāti ietekmē arī realizācijas piesaistes izmaksas un tas, vai reizināšana notiek ar fiksētu kāpināmo vai ar diviem mainīgiem starprezultātiem.
+Tāpēc sagaidāmais operāciju skaits ir
+\[
+\mathbb{E}[T]=k+\frac{k+1}{2}-2=\frac{3k-3}{2}
+=\frac{3}{2}(k-1).
+\]
+
+\bigskip
+Tā kā $k=\lfloor \log_2 n \rfloor+1$, abu algoritmu laika sarežģītība ir $\mathcal{O}(\log n)$.
+
+\medskip
+
+Praktiskajā realizācijā atšķirība tomēr var parādīties tādēļ, ka algoritmā ``no kreisās uz labo'' papildu reizināšana vienmēr notiek ar fiksētu vērtību $x$, bet algoritmā ``no labās uz kreiso'' ar mainīgu starpvērtību; tādēļ atsevišķos gadījumos pirmais variants var būt nedaudz izdevīgāks, lai gan asimptotiskajā novērtējumā abi algoritmi paliek vienādi \hyperlink{Menezes1996}{(Menezes, van Oorschot, Vanstone, 1996)}. %614-615 page
 
 \section{ĀTRĀS KĀPINĀŠANAS ALGORITMU FUNDAMENTĀLIE IEROBEŽOJUMI}
 
@@ -496,6 +501,18 @@ Jāuzsver, ka šie novērtējumi raksturo operāciju skaitu, nevis tiešo izpild
 	\hypertarget{RjabkoFionov2004}{Рябко, Б.~Я., Фионов, А.~Н. (2004).
 		Основы современной криптографии для специалистов в информационных технологиях.
 		\textit{Научный мир}, 2, 15--173.}
+
+	\medskip
+
+\hypertarget{Knuth1997}{Knuth, D.~E. (1997).
+    \textit{The Art of Computer Programming. Volume 2: Seminumerical Algorithms}.
+    3rd ed. Addison-Wesley.}
+
+\medskip
+
+\hypertarget{Menezes1996}{Menezes, A.~J., van Oorschot, P.~C., Vanstone, S.~A. (1996).
+    \textit{Handbook of Applied Cryptography}.
+    CRC Press.}
 }
 
 \end{document}
