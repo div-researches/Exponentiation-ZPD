@@ -9,4 +9,5 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     texlive-lang-european \
     texlive-lang-cyrillic \
     fonts-texgyre-math \
+    texlive-science \
     && rm -rf /var/lib/apt/lists/*
