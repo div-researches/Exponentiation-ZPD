@@ -35,7 +35,7 @@
 
 \usepackage{makecell}
 
-\setcounter{tocdepth}{3} % Depth of toc
+\setcounter{tocdepth}{2} % Depth of toc
 
 \renewcommand{\thesection}{\arabic{section}.}
 \renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}.}
@@ -62,16 +62,23 @@
 \makeatother
 
 
+\makeatletter
+\newcommand{\mytableofcontents}{%
+  \section*{SATURS}%
+  \@starttoc{toc}%
+}
+\makeatother
+
 \begin{document}
 	
 	\pagestyle{fancy}
 	\fancyhf{}
-	\fancyfoot[R]{\thepage}
+	\fancyfoot[C]{\thepage}
 	\renewcommand{\headrulewidth}{0pt}
-	
+
 	\fancypagestyle{plain}{%
 		\fancyhf{}
-		\fancyfoot[R]{\thepage}
+		\fancyfoot[C]{\thepage}
 		\renewcommand{\headrulewidth}{0pt}
 	}
 
@@ -102,12 +109,50 @@
 	  {\centering\raisebox{1cm}{Daugavpils,\enspace2026}\par}
       	
    \end{titlepage}
+\setcounter{page}{2}
 
 
+\clearpage
+\thispagestyle{empty}
+\section*{ANOTĀCIJA}
+\addcontentsline{toc}{section}{Anotācija}
 
+Zinātniski pētnieciskā darba temats ir ``Ātrās kāpināšanas algoritmi un to optimizācijas paņēmieni''. Darba autori ir Aigars Plotiņš un Iļja Čubrevičs, Daugavpils Iespēju vidusskolas 11.~klases skolēni.
+\smallskip
+
+Darba mērķis ir teorētiski izpētīt izplatītākos ātrās kāpināšanas algoritmus naturālām pakāpēm, salīdzināt to efektivitāti, kā arī raksturot to optimizācijas iespējas un fundamentālos ierobežojumus. Pētījumā analizēti klasiskie binārās kāpināšanas algoritmi --- shēma ``no kreisās uz labo'' un shēma ``no labās uz kreiso'' ---, novērtējot nepieciešamo reizināšanas operāciju skaitu. Darbā aplūkots arī aditīvo ķēžu jēdziens, parādot, ka optimāla kāpināšanas algoritma izvēle ir saistīta ar īsākās aditīvās ķēdes problēmu. Papildus analizētas logu metodes kā bināro paņēmienu vispārinājums.
+
+\smallskip
+
+Pētījumā izmantotas sekojošas metodes: zinātniskās literatūras analīze, algoritmu matemātiskā analīze un salīdzinošā piemēru analīze. Iegūtie rezultāti rāda, ka abas klasiskās binārās shēmas no reizināšanas operāciju skaita viedokļa ir ekvivalentas, savukārt logu metodes vidēji ļauj samazināt operāciju skaitu un pietuvoties teorētiskajai apakšrobežai, ko nosaka aditīvās ķēdes. Tika secināts, ka ātrās kāpināšanas algoritmu optimizācijas robežas nosaka īsākās aditīvās ķēdes garums dotajam kāpinātājam, taču optimālas ķēdes konstruēšana vispārīgā gadījumā ir sarežģīta problēma.
+
+\bigskip
+\noindent\textbf{Atslēgvārdi:} binārā kāpināšana, aditīvās ķēdes, loga metode, bīdāmā loga metode, skaitļošanas sarežģītība.
+
+\bigskip
+\section*{ABSTRACT}
+
+The title of the scientific research paper is ``Fast Exponentiation Algorithms and Their Optimization Techniques''. The authors of the paper are Aigars Plotiņš and Iļja Čubrevičs, students of Grade 11 at Daugavpils Iespēju Secondary School.
+
+\smallskip
+
+The aim of this study is to theoretically investigate the most common fast exponentiation algorithms for natural powers, compare their efficiency, and characterize their optimization possibilities and fundamental limitations. The study analyzes the classical binary exponentiation algorithms --- the left-to-right and the right-to-left schemes --- by evaluating the number of multiplication operations they require. The concept of addition chains is also examined, showing that the choice of an optimal exponentiation algorithm is related to the shortest addition-chain problem. In addition, window methods are discussed as a generalization of binary techniques.
+
+\smallskip
+
+The following methods were used in the research: analysis of scientific literature, mathematical analysis of algorithms, and comparative example analysis. The obtained results show that both classical binary schemes are equivalent in terms of the number of multiplication operations, whereas window methods on average reduce the number of operations and approach the theoretical lower bound determined by addition chains. It was concluded that the optimization limits of fast exponentiation algorithms are determined by the length of the shortest addition chain for a given exponent; however, constructing an optimal chain in the general case remains a difficult problem.
+
+\bigskip
+\noindent\textbf{Keywords:} binary exponentiation, addition chains, window method, sliding-window method, computational complexity.
+
+\clearpage
+\thispagestyle{empty}
+\mytableofcontents
+
+\clearpage
 \section*{IEVADS}
 \addcontentsline{toc}{section}{Ievads}
-\thispagestyle{empty}
+\thispagestyle{plain}
 
 Kāpināšana ir aritmētiskā operācija, ko parasti pieraksta kā $x^n$, kur $x$ ir kāpināmais, $n$ -- kāpinātājs, bet iegūtais rezultāts -- pakāpe. 
 Ja $x$ ir naturāls skaitlis, kāpināšanu var pirmatnēji definēt kā kāpināmā lieluma $x$ atkārtotu reizināšanu ar sevi $n$ reizes~\hyperlink{Nykamp2020}{(Nykamp, 2020)}. 
@@ -125,16 +170,16 @@ ElGamal~\hyperlink{ElGamal1985}{(ElGamal, 1985)} un Diffie--Hellman\\\hyperlink{
 
 {\setlength{\parindent}{0pt}
 	
-	\textbf{Pētījuma mērķis} ir teorētiski un empīriski izpētīt visvairāk izplatītus ātrās kāpināšanas algoritmus, to optimizācijas paņēmienus un fundamentālos ierobežojumus. 
+	\textbf{Pētījuma mērķis} ir teorētiski un empīriski izpētīt visizplātītākos ātrās kāpināšanas algoritmus, salīdzināt to efektivitāti, raksturot optimizācijas iespējas un fundamentālos ierobežojumus. 
 	
 	\smallskip
 	
 	Pētījuma mērķa sasniegšanai izvirzīti sekojoši \textbf{uzdevumi}:
 	\begin{enumerate}[itemsep=0pt, topsep=0pt, parsep=0pt, partopsep=0pt]
-		\item apkopot un sistematizēt literatūrā aprakstītās pieejas ātrai kāpināšanai;
-		\item teorētiski novērtēt šo pieeju efektivitāti, izmantojot matemātiskās analīzes metodes;
-		\item eksperimentāli pārbaudīt algoritmu veiktspēju dažādās ievadparametru klasēs;
-		\item analizēt izpētes procesā iegūtos rezultātus un sagatavot ieteikumus algoritma izvēlei dažādiem pielietojumu scenārijiem.
+		\item izanalizēt binārās kāpināšanas algoritma teorētisko pamatu un aprakstīt tā realizācijas shēmas ``no kreisās uz labo'' un ``no labās uz kreiso'';
+		\item teorētiski salīdzināt aplūkoto algoritmu efektivitāti, novērtējot nepieciešamo reizināšanas operāciju skaitu;
+		\item raksturot bināro algoritmu ierobežojumus, izmantojot aditīvo ķēžu jēdzienu;
+		\item izpētīt logu metodes kā binārās kāpināšanas vispārinājumu un salīdzināt to efektivitāti ar binārajām shēmām;
 	\end{enumerate}
 	
 	\smallskip
@@ -143,15 +188,14 @@ ElGamal~\hyperlink{ElGamal1985}{(ElGamal, 1985)} un Diffie--Hellman\\\hyperlink{
 	
 	\smallskip
 	
-	\textbf{Hipotēze:} optimālais kāpināšanas algoritms naturālai pakāpei $x^n$ atbilst īsākās aditīvās ķēdes konstruēšanas problēmai dotajam kāpinātājam $n$.
+	\textbf{Hipotēze:} ātrās kāpināšanas algoritmu optimizācijas robežas nosaka īsākās aditīvās ķēdes garums dotajam kāpinātājam.
 	
 	\smallskip
 	
-	\textbf{Pētījuma metodes:} ...
+	\textbf{Pētījuma metodes:} zinātniskās literatūras analīze, algoritmu teorētiskā un salīdzinošā analīze, to efektivitātes matemātiskā novērtēšana.
 }
-
 \clearpage
-\section{BINĀRĀS KĀPINĀŠANAS ALGORITMS}
+\section[Binārās kāpināšanas algoritms]{BINĀRĀS KĀPINĀŠANAS ALGORITMS}
 \subsection{Algoritma ideja}
 
 Pieņemsim, ka ir nepieciešams aprēķināt $x^8$. Var vienkārši sākt ar x un $8$ reizes reizināt to ar x. 
@@ -420,24 +464,24 @@ $\varepsilon-1$.
 
 
 Tādējādi iegūstam  
-\[
-T_{L\to R}=T_{R\to L}=(k-1)+(\varepsilon-1)=k+\varepsilon-2
-=\lfloor \log_2 n \rfloor+\varepsilon-1.
-\]
+\begin{equation*}
+	T_{L\to R}=T_{R\to L}=(k-1)+(\varepsilon-1)=k+\varepsilon-2
+	=\lfloor \log_2 n \rfloor+\varepsilon-1.
+\end{equation*}
 
 Var redzēt, ka no elementāro darbību skaita viedokļa abi binārie algoritmi ir ekvivalenti.
 
 \bigskip
 Vidējā gadījumā var pieņemt, ka, fiksējot $k$-bitu kāpinātāja vecāko bitu, pārējie $k-1$ biti ar vienādu varbūtību ir $0$ vai $1$. Tādā gadījumā vieninieku skaita matemātiskā cerība ir
-\[
-\mathbb{E}[\varepsilon]=1+\frac{k-1}{2}=\frac{k+1}{2}.
-\]
+\begin{equation*}
+	\mathbb{E}[\varepsilon]=1+\frac{k-1}{2}=\frac{k+1}{2}.
+\end{equation*}
 
 Tāpēc sagaidāmais operāciju skaits ir
-\[
-\mathbb{E}[T]=k+\frac{k+1}{2}-2=\frac{3k-3}{2}
-=\frac{3}{2}(k-1).
-\]
+\begin{equation*}
+	\mathbb{E}[T]=k+\frac{k+1}{2}-2=\frac{3k-3}{2}
+	=\frac{3}{2}(k-1).
+\end{equation*}
 
 \bigskip
 Tā kā $k=\lfloor \log_2 n \rfloor+1$, abu algoritmu laika sarežģītība ir $\mathcal{O}(\log n)$.
@@ -446,13 +490,242 @@ Tā kā $k=\lfloor \log_2 n \rfloor+1$, abu algoritmu laika sarežģītība ir $
 
 Praktiskajā realizācijā atšķirība tomēr var parādīties tādēļ, ka algoritmā ``no kreisās uz labo'' papildu reizināšana vienmēr notiek ar fiksētu vērtību $x$, bet algoritmā ``no labās uz kreiso'' ar mainīgu starpvērtību; tādēļ atsevišķos gadījumos pirmais variants var būt nedaudz izdevīgāks, lai gan asimptotiskajā novērtējumā abi algoritmi paliek vienādi \hyperlink{Menezes1996}{(Menezes, van Oorschot, Vanstone, 1996)}. %614-615 page
 
-\section{ĀTRĀS KĀPINĀŠANAS ALGORITMU FUNDAMENTĀLIE IEROBEŽOJUMI}
+\clearpage
+\section[Turpmākās optimizācijas iespējas]{BINĀRĀS KĀPINĀŠANAS ALGORITMS}
+
+\subsection{Ātrās kāpināšanas algoritmu fundamentālie ierobežojumi}
+
+Binārās shēmas ne vienmēr nodrošina optimālu reizinājumu ķēdi pakāpes $x^n$ aprēķināšanai. 
+Kā vienkāršs pretpiemērs kalpo $n=15$, kur binārās metodes prasa $6$ reizinājumus. 
+Tomēr $x^{15}$ var iegūt ar $5$ reizinājumiem, izmantojot virkni $1,2,3,6,12,15$, kas atbilst pakāpēm $x^2,\;x^3,\;x^6,\;x^{12},\;x^{15}$ \hyperlink{Knuth1997}{(Knuth, 1997)}.
+
+\bigskip 
+
+Minimālā reizinājumu skaita problēma naturālās pakāpes $x^n$ aprēķināšanai ir ekvivalenta īsākās aditīvās ķēdes konstruēšanas problēmai.
+
+\medskip
+
+Par aditīvo ķēdi skaitlim $n$ sauc virkni
+\begin{equation*}
+	1=a_0<a_1<\cdots<a_s=n,
+\end{equation*}
+kur katram $i\ge 1$ eksistē $j,k<i$ tā, ka $a_i=a_j+a_k$.
+
+\medskip
+Ja ir aprēķinātas pakāpes $x^{a_j}$ un $x^{a_k}$, tad vienā reizināšanas operācijā iegūst $x^{a_i}=x^{a_j}\cdot x^{a_k}$, un līdz ar to ķēdes garums $s$ ir tieši šai konstrukcijai nepieciešamo reizinājumu skaits.
+
+\medskip
+Apzīmējot ar $\ell(n)$ īsākās aditīvās ķēdes garumu, iegūstam, ka $\ell(n)$ ir minimālais iespējamais reizināšanas operāciju skaits, kas nepieciešams $x^n$ aprēķinam \hyperlink{Knuth1997}{(Knuth, 1997)}.
+
+\medskip
+Jebkuram kāpināšanas algoritmam ir spēkā apakšnovērtējums
+\begin{equation*}
+	\ell(n)\ge \lceil \log_2 n\rceil = k-1,
+\end{equation*}
+jo ar vienu reizinājumu kāpinātājs var pieaugt ne vairāk kā divas reizes. 
+
+\medskip
+
+No otras puses, no skaitļa $n$ binārā pieraksta vienmēr var konstruēt aditīvo ķēdi, kas dod augšnovērtējumu
+\begin{equation*}
+	\ell(n)\le (k-1)+(\varepsilon-1)=k+\varepsilon-2,
+\end{equation*}
+taču šādi iegūtas ķēdes parasti nav īsākās dotajam $n$ \hyperlink{Menezes1996}{(Menezes, van Oorschot, Vanstone, 1996)}. 
+
+\bigskip
+Klasiskā problēma ``noteikt $\ell(n)$ un konstruēt īsāko aditīvo ķēdi'' ir sarežģīta. 
+Lai gan tās formulējums ir vienkāršs, efektīvs vispārīgs algoritms īsākās ķēdes konstruēšanai nav zināms, un precīza $\ell(n)$ noteikšana lieliem $n$ praktiski ir iespējama tikai ar pilnīgu vai daļēju pārmeklēšanu \hyperlink{Knuth1997}{(Knuth, 1997)}.
+
+\smallskip
+
+Ir svarīgi atzīmēt, ka šīs problēmas skaitļošanas sarežģītības statuss nav pilnībā noskaidrots: nav pierādīts, ka tā būtu NP-grūta, lai gan šāds apgalvojums dažkārt parādās literatūrā neprecīzā formā \hyperlink{Rizzo2004}{(Rizzo, 2004)}.
+
+\smallskip
+
+Tādēļ praksē optimālas aditīvās ķēdes konstruēšana tiek aizstāta ar algoritmiem, kas dod īsas, bet ne obligāti optimālas ķēdes. 
+Šādas pieejas, piemēram, ir logu metodes, kas balstās uz kompromisu starp reizinājumu skaitu un papildu priekšapstrādi.
+
+\bigskip
+\subsection{Loga metode}
+
+Loga metode (angl.~\emph{window method}, \emph{left-to-right $k$-ary exponentiation}) vispārina bināro shēmu, apstrādājot vairākus kāpinātāja bitus vienā solī \hyperlink{Menezes1996}{(Menezes, van Oorschot, Vanstone, 1996)}.
+Noteicam loga garumu $w\ge 1$ un apzīmējam $b=2^w$. Tad kāpinātāju var pierakstīt sistēmā ar bāzi $b$:
+\begin{equation*}
+	n=(\overline{d_{q-1}\,d_{q-2}\ldots d_1d_0})_b,
+	\qquad 0\le d_i<b,\ \ d_{q-1}\ne 0.
+\end{equation*}
+
+\begin{equation*}
+x^{(\overline{d_{q-1}\ldots d_i})_b}
+=
+\Bigl(x^{(\overline{d_{q-1}\ldots d_{i+1}})_b}\Bigr)^{b}\cdot x^{d_i}
+\end{equation*}
+
+No šīs sakarības tieši seko algoritma iteratīvā struktūra.
+Apstrādājot vienu $w$ bitu bloku, starprezultāts vispirms tiek $w$ reizes kāpināts kvadrātā, kas ir ekvivalenti kāpināšanai pakāpē $2^w$. Pēc tam, ja $d_i\ne 0$, tiek veikta viena papildu reizināšana ar iepriekšaprēķināto $x^{d_i}$.
+
+
+\begin{algorithm}[h]
+	\caption{Fiksēta loga kāpināšanas algoritms (loga garums $w$)}
+	\LinesNotNumbered
+	\SetAlgoVlined
+	\SetKwInput{KwData}{Dati}
+	\SetKwInput{KwResult}{Rezultāts}
+	\SetKw{KwDownTo}{down to}
+
+	\KwData{$x,\; n=(\overline{d_{q-1}d_{q-2}\ldots d_1d_0})_{2^w},\; w\ge 1$}
+	\KwResult{$x^n$}
+
+	\If{$n=0$}{
+		\KwRet $1$\;
+	}
+
+	\tcp{Iepriekšaprēķins}
+	$g_0\gets 1$\;
+	$g_1\gets x$\;
+	\For{$j\gets 2$ \KwTo $2^w-1$}{
+		$g_j\gets g_{j-1}\cdot x$\;
+	}
+
+	\tcp{Galvenais cikls}
+	$y\gets g_{d_{q-1}}$\;
+
+	\For{$i\gets q-2$ \KwDownTo $0$}{
+		\For{$t\gets 1$ \KwTo $w$}{
+			$y\gets y^2$\;
+		}
+		\If{$d_i\ne 0$}{
+			$y\gets y\cdot g_{d_i}$\;
+		}
+	}
+
+	\KwRet $y$\;
+\end{algorithm}
+
+Operāciju skaits ir viegli novērtējams. Iepriekšaprēķina posmā tiek veikti $2^w-2$ reizinājumi, savukārt galvenajā ciklā ir $w(q-1)$ kāpināšanas kvadrātā, kur $q=\lceil k/w\rceil$. No tā izriet novērtējums
+\begin{equation*}
+	k-w \le w(q-1) \le k-1.
+\end{equation*}
+Papildu reizināšanas operāciju skaits galvenajā ciklā nepārsniedz $q-1$ un, palielinoties $w$, vidēji samazinās, jo daļa no $d_i$ cipariem ir nulles.
+
+\bigskip
+\subsection{Bīdāmā loga metode}
+
+Bīdāmā loga metode (angl.~\emph{sliding-window exponentiation}) ir fiksēta loga algoritma pilnveidojums, kurā loga robežas netiek noteiktas iepriekš, bet tiek izvēlētas algoritma izpildes gaitā, virzoties pa kāpinātāja bināro pierakstu no vecākā bita uz jaunāko \hyperlink{Menezes1996}{(Menezes, van Oorschot, Vanstone, 1996)}.
+\medskip
+
+Metodes pamatā ir sekojošs princips. Ja kārtējais bits ir $0$, tad tiek veikta tikai viena kāpināšana kvadrātā. Ja kārtējais bits ir $1$, tad tiek izvēlēta garākā pieļaujamā bitu virkne, kas sākas šajā pozīcijā, satur ne vairāk kā $w$ bitus un beidzas ar $1$. Šādu virkni interpretē kā nepāru veselu skaitli $u$, un pēc tam attiecīgajā solī starprezultātam tiek pievienota iepriekšaprēķinātā pakāpe $x^u$. Tādējādi vairākas secīgas pozīcijas tiek apstrādātas vienā logā, un papildu reizināšanas operāciju skaits parasti samazinās \hyperlink{Menezes1996}{(Menezes, van Oorschot, Vanstone, 1996)}.
+
+\begin{algorithm}[h]
+	\caption{Bīdāmā loga kāpināšanas algoritms (loga garums $w$)}
+	\LinesNotNumbered
+	\SetAlgoVlined
+	\SetKwInput{KwData}{Dati}
+	\SetKwInput{KwResult}{Rezultāts}
+	\KwData{$x,\; n=(\overline{m_{k-1}\ldots m_0})_2,\; m_{k-1}=1,\; w\ge 1$}
+	\KwResult{$x^n$}
+
+	\If{$n=0$}{
+		\KwRet $1$\;
+	}
+
+	\tcp{Iepriekšaprēķins}
+	$g_1\gets x$\;
+	$g_2\gets x^2$\;
+	\For{$j\gets 1$ \KwTo $2^{w-1}-1$}{
+		$g_{2j+1}\gets g_{2j-1}\cdot g_2$\;
+	}
+
+	\tcp{Galvenais cikls}
+	$y\gets 1$\;
+	$i\gets k-1$\;
+	\While{$i\ge 0$}{
+		\eIf{$m_i=0$}{
+			$y\gets y^2$\;
+			$i\gets i-1$\;
+		}{
+			atrod mazāko $l\ge \max\{i-w+1,0\}$, kur $m_l=1$\;
+			$u\gets (\overline{m_i m_{i-1}\ldots m_l})_2$\;
+			\For{$t\gets 1$ \KwTo $i-l+1$}{
+				$y\gets y^2$\;
+			}
+			$y\gets y\cdot g_u$\;
+			$i\gets l-1$\;
+		}
+	}
+	\KwRet $y$\;
+\end{algorithm}
+
+Iepriekšaprēķina posmā nepieciešama viena kāpināšana kvadrātā, lai iegūtu $g_2=x^2$, un vēl $2^{w-1}-1$ reizinājumi nepāro pakāpju
+$g_1,g_3,\ldots,g_{2^w-1}$ aprēķināšanai.
+
+\medskip
+Galvenajā ciklā tiek veiktas $k$ kāpināšanas kvadrātā, jo algoritmā ar sākumvērtību $y=1$ katram apstrādātajam bitam, ieskaitot vecāko, atbilst viena kāpināšana kvadrātā. Savukārt papildu reizināšanas operāciju skaits ir vienāds ar izmantoto logu skaitu. Bīdāmā loga metodes priekšrocība salīdzinājumā ar fiksēta loga algoritmu izpaužas tajā, ka nulles bitu virknes neizraisa papildu reizināšanas operācijas, bet vieninieku virknes tiek apvienotas garākos blokos. Tādēļ praksē pie tā paša loga garuma $w$ tā parasti prasa mazāk reizināšanas operāciju nekā fiksēta loga metode \hyperlink{Menezes1996}{(Menezes, van Oorschot, Vanstone, 1996)}.
+
+\bigskip
+\subsection{Logu metožu efektivitātes analīze}
+
+Fiksētā loga metodē kāpinātāja binārais pieraksts tiek sadalīts blokos pa $w$ bitiem, t.i., kāpinātājs tiek aplūkots bāzē $2^w$. 
+Ja kāpinātāja garums ir $t$ biti, tad bloku skaits ir
+\begin{equation*}
+	q=\left\lceil \frac{t}{w}\right\rceil.
+\end{equation*}
+
+Pēc vecākā bloka apstrādes katram no atlikušajiem $q-1$ blokiem tiek veiktas $w$ kāpināšanas kvadrātā, tādēļ to kopskaits ir
+\begin{equation*}
+	w(q-1).
+\end{equation*}
+
+Ja pieņem, ka bloki $d_0,\ldots,d_{q-2}$ ir vienmērīgi sadalīti kopā $\{0,1,\ldots,2^w-1\}$, tad katrs no tiem ir nenulles ar varbūtību $1-2^{-w}$. 
+Tāpēc, apzīmējot ar $R$ papildu reizināšanas operāciju skaitu galvenajā ciklā, iegūstam
+\begin{equation*}
+	\mathbb{E}[R]=(1-2^{-w})(q-1),
+\end{equation*}
+un līdz ar to galvenajā ciklā vidējais operāciju skaits ir
+\begin{equation*}
+	w(q-1)+\mathbb{E}[R]
+	=
+	\bigl(w+1-2^{-w}\bigr)(q-1).
+\end{equation*}
+
+Atšķirībā no fiksētā loga metodes bīdāmā loga shēmā papildu reizināšana tiek veikta tikai tad, kad skenēšanas gaitā tiek izvēlēts nenulles logs, turklāt viens šāds logs var aptvert vairākus secīgus vieninieka bitus. Tādēļ, pieaugot kāpinātāja garumam $t$, papildu reizināšanas operāciju vidējais skaits tuvojas
+\begin{equation*}
+	\frac{t}{w+1},
+\end{equation*}
+kas ir mazāk nekā fiksētā loga metodē pie tā paša loga garuma $w$ \hyperlink{Koc1994}{(Koç, 1994)}, \hyperlink{Menezes1996}{(Menezes, van Oorschot, Vanstone, 1996)}.
+
+\medskip
+
+Lai novērtētu, cik tuvu logu metodes nonāk optimālajam reizinājumu skaitam, iegūtais novērtējums jāsalīdzina ar īsākās aditīvās ķēdes garumu. 
+Ja ar $\ell(n)$ apzīmē īsākās aditīvās ķēdes garumu skaitlim $n$, tad ir zināms, ka gandrīz visiem $n$ ir spēkā asimptotiskais novērtējums
+\begin{equation*}
+	\ell(n)=\log_2 n+\mathcal{O}\!\left(\frac{\log n}{\log\log n}\right).
+\end{equation*}
+
+Tātad optimālās aditīvās ķēdes garums no teorētiskās apakšrobežas $\log_2 n$ atšķiras tikai ar lēni augošu locekli. 
+Lai gan logu metodes negarantē, ka iegūtā aditīvā ķēde būs īsākā, tās parasti dod ķēdes, kuru garums ir tuvāks $\ell(n)$ nekā binārajās shēmās \hyperlink{Bergeron1994}{(Bergeron, Berstel, Brlek, 1994)}, \hyperlink{Schonhage1975}{(Schönhage, 1975)}.
+\bigskip
+
 
 \clearpage
+\section*{SECINĀJUMI}
+\addcontentsline{toc}{section}{Secinājumi}
 
+\begin{enumerate}
+    \item Tika noskaidrots, ka abas klasiskās binārās kāpināšanas shēmas --- ``no kreisās uz labo'' un ``no labās uz kreiso'' --- no reizināšanas operāciju skaita viedokļa ir ekvivalentas, jo abām nepieciešamo operāciju skaits ir atkarīgs no kāpinātāja binārā pieraksta garuma un vieninieku skaita tajā.
+
+    \item Tika secināts, ka binārās kāpināšanas algoritmi būtiski samazina skaitļošanas sarežģītību salīdzinājumā ar triviālo kāpināšanu, jo to darbību skaits aug logaritmiski, nevis lineāri attiecībā pret kāpinātāju.
+
+    \item Tika pierādīts, ka binārās shēmas ne vienmēr dod minimālo iespējamo reizinājumu skaitu, jo optimālā kāpināšanas stratēģija vispārīgā gadījumā ir saistīta ar īsākās aditīvās ķēdes konstruēšanu.
+
+    \item Tika konstatēts, ka logu metodes, īpaši bīdāmā loga metode, ļauj vēl vairāk samazināt reizināšanas operāciju skaitu salīdzinājumā ar klasiskajām binārajām shēmām, tādēļ tās ir efektīvāks risinājums lielu pakāpju aprēķināšanai.
+
+    \item Līdz ar to izvirzītā hipotēze apstiprinājās: ātrās kāpināšanas algoritmu optimizācijas robežas nosaka īsākās aditīvās ķēdes garums dotajam kāpinātājam, taču neviena no aplūkotajām metodēm negarantē optimālu risinājumu.
+\end{enumerate}
+
+\clearpage
 \section*{LITERATŪRAS UN INFORMĀCIJAS AVOTU SARAKSTS}
 \addcontentsline{toc}{section}{Literatūras un informācijas avotu saraksts}
-\thispagestyle{empty}
 % Alfabētiskā secība pēc uzvārdiem, vispirms latīņu alfabēts, tad kirilica
 
 
@@ -504,15 +777,66 @@ Praktiskajā realizācijā atšķirība tomēr var parādīties tādēļ, ka alg
 
 	\medskip
 
-\hypertarget{Knuth1997}{Knuth, D.~E. (1997).
-    \textit{The Art of Computer Programming. Volume 2: Seminumerical Algorithms}.
-    3rd ed. Addison-Wesley.}
+	\hypertarget{Knuth1997}{Knuth, D.~E. (1997).
+		\textit{The Art of Computer Programming. Volume 2: Seminumerical Algorithms}.
+		3rd ed. Addison-Wesley.}
 
-\medskip
+	\medskip
 
-\hypertarget{Menezes1996}{Menezes, A.~J., van Oorschot, P.~C., Vanstone, S.~A. (1996).
-    \textit{Handbook of Applied Cryptography}.
-    CRC Press.}
+	\hypertarget{Menezes1996}{Menezes, A.~J., van Oorschot, P.~C., Vanstone, S.~A. (1996).
+		\textit{Handbook of Applied Cryptography}.
+		CRC Press.}
+
+	\medskip
+
+	\hypertarget{Bergeron1994}{Bergeron, F., Berstel, J., Brlek, S. (1994).
+			Efficient computation of addition chains.
+			\textit{Journal de théorie des nombres de Bordeaux}, 6(1), 21--38.}
+
+	\medskip
+
+	\hypertarget{Rizzo2004}{Rizzo, O.~G. (2004).
+			On the complexity of the $2^k$-ary and of the sliding window algorithms for fast exponentiation.
+			\textit{Riv. Mat. Univ. Parma}, 7(3*), 289--299.}
+
+	\medskip
+
+	\hypertarget{Thurber1999}{Thurber, E.~G. (1999).
+			Efficient generation of minimal length addition chains.
+			\textit{SIAM Journal on Computing}, 28(4), 1247--1263.}
+
+	\medskip
+
+	\hypertarget{Knuth1997}{}
+	Knuth, D. E. (1997). \textit{The Art of Computer Programming, Vol. 2}. Addison-Wesley.
+
+	\medskip
+
+	\hypertarget{Thurber1999}{}
+	Thurber, E. G. (1999). Efficient generation of minimal addition chains. \textit{SIAM Journal on Computing}.
+
+	\medskip
+
+	\hypertarget{Menezes1996}{}
+	Menezes, A. J., van Oorschot, P. C., Vanstone, S. A. (1996). \textit{Handbook of Applied Cryptography}. CRC Press.
+
+	\medskip
+
+	\hypertarget{Koc1994}{}
+	Koç, Ç. K. (1994). Analysis of sliding window techniques for exponentiation. \textit{Computers \& Mathematics with Applications}.
+
+	\medskip
+
+	\hypertarget{Schonhage1975}{}
+	Schönhage, A. (1975). A lower bound for the length of addition chains. \textit{Theoretical Computer Science}.
+
+	\medskip
+
+	\hypertarget{Bergeron1994}{}
+	Bergeron, F., Berstel, J., Brlek, S. (1994). Efficient computation of addition chains. \textit{Journal de Théorie des Nombres de Bordeaux}.
+
 }
+
+
 
 \end{document}
