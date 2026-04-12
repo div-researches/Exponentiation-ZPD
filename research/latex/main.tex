@@ -491,7 +491,7 @@ Tā kā $k=\lfloor \log_2 n \rfloor+1$, abu algoritmu laika sarežģītība ir $
 Praktiskajā realizācijā atšķirība tomēr var parādīties tādēļ, ka algoritmā ``no kreisās uz labo'' papildu reizināšana vienmēr notiek ar fiksētu vērtību $x$, bet algoritmā ``no labās uz kreiso'' ar mainīgu starpvērtību; tādēļ atsevišķos gadījumos pirmais variants var būt nedaudz izdevīgāks, lai gan asimptotiskajā novērtējumā abi algoritmi paliek vienādi \hyperlink{Menezes1996}{(Menezes, van Oorschot, Vanstone, 1996)}. %614-615 page
 
 \clearpage
-\section[Turpmākās optimizācijas iespējas]{BINĀRĀS KĀPINĀŠANAS ALGORITMS}
+\section[Turpmākās optimizācijas iespējas]{TURPMĀKĀS OPTIMIZĀCIJAS IESPĒJAS}
 
 \subsection{Ātrās kāpināšanas algoritmu fundamentālie ierobežojumi}
 
@@ -731,109 +731,78 @@ Lai gan logu metodes negarantē, ka iegūtā aditīvā ķēde būs īsākā, tā
 
 {\setlength{\parindent}{0pt}
 
-	\hypertarget{DiffieHellman1976}{Diffie, W., Hellman, M.~E. (1976).
-		New directions in cryptography.
-		\textit{IEEE Transactions on Information Theory}, 22(6), 644--654.}
+	\hypertarget{Bergeron1994}{Bergeron, F., Berstel, J., Brlek, S. (1994).
+	Efficient computation of addition chains.
+	\textit{Journal de théorie des nombres de Bordeaux}, 6(1), 21--38.}
+	\medskip
 
+	\hypertarget{DiffieHellman1976}{Diffie, W., Hellman, M.~E. (1976).
+	New directions in cryptography.
+	\textit{IEEE Transactions on Information Theory}, 22(6), 644--654.}
 	\medskip
 
 	\hypertarget{ElGamal1985}{ElGamal, T. (1985).
-		A public key cryptosystem and a signature scheme based on discrete logarithms.
-		\textit{IEEE Transactions on Information Theory}, 31(4), 469--472.}
-
-	\medskip
-
-	\hypertarget{Nykamp2020}{Nykamp, D. (2020).
-		Basic rules for exponentiation [tiešsaiste].
-		\textit{Math Insight}.
-		Pieejams:\\ 
-		\url{https://mathinsight.org/exponentiation\_basic\_rules}
-		[skatīts 03.11.2025.].}
-
-	\medskip
-
-	\hypertarget{RivestShamirAdleman1978}{Rivest, R.~L., Shamir, A., Adleman, L. (1978).
-		A method for obtaining digital signatures and public-key cryptosystems.
-		\textit{Communications of the ACM}, 21(2), 120--126.}
-
-	\medskip
-
-	\hypertarget{Shvets2015}{Швец, А.~Н. (2015).
-		Быстрое возведение в степень [tiešsaiste].
-		Pieejams:\\ \url{http://mech.math.msu.su/~shvetz/54/inf/perl-examples/PerlExamples_FastPower.xhtml}
-		[skatīts 13.11.2025.].}
-
-	\medskip
-
-	\hypertarget{Shnayer1996}{Шнайер, Б. (1996).
-		Прикладная криптография.
-		\textit{Триумф}, 19, 342--357.}
-
-	\medskip
-
-	\hypertarget{RjabkoFionov2004}{Рябко, Б.~Я., Фионов, А.~Н. (2004).
-		Основы современной криптографии для специалистов в информационных технологиях.
-		\textit{Научный мир}, 2, 15--173.}
-
+	A public key cryptosystem and a signature scheme based on discrete logarithms.
+	\textit{IEEE Transactions on Information Theory}, 31(4), 469--472.}
 	\medskip
 
 	\hypertarget{Knuth1997}{Knuth, D.~E. (1997).
-		\textit{The Art of Computer Programming. Volume 2: Seminumerical Algorithms}.
-		3rd ed. Addison-Wesley.}
+	\textit{The Art of Computer Programming. Volume 2: Seminumerical Algorithms}.
+	3rd ed. Addison-Wesley.}
+	\medskip
 
+	\hypertarget{Koc1994}{Koç, Ç. (1994).
+	Analysis of sliding window techniques for exponentiation.
+	\textit{Computers \& Mathematics with Applications} (unspecified).}
 	\medskip
 
 	\hypertarget{Menezes1996}{Menezes, A.~J., van Oorschot, P.~C., Vanstone, S.~A. (1996).
-		\textit{Handbook of Applied Cryptography}.
-		CRC Press.}
-
+	\textit{Handbook of Applied Cryptography}.
+	CRC Press.}
 	\medskip
 
-	\hypertarget{Bergeron1994}{Bergeron, F., Berstel, J., Brlek, S. (1994).
-			Efficient computation of addition chains.
-			\textit{Journal de théorie des nombres de Bordeaux}, 6(1), 21--38.}
-
+	\hypertarget{Nykamp2020}{Nykamp, D. (2020).
+	Basic rules for exponentiation [tiešsaiste].
+	\textit{Math Insight}.
+	Pieejams:\\ 
+	\url{https://mathinsight.org/exponentiation\_basic\_rules}
+	[skatīts 03.11.2025.].}
 	\medskip
 
 	\hypertarget{Rizzo2004}{Rizzo, O.~G. (2004).
-			On the complexity of the $2^k$-ary and of the sliding window algorithms for fast exponentiation.
-			\textit{Riv. Mat. Univ. Parma}, 7(3*), 289--299.}
+	On the complexity of the $2^k$-ary and of the sliding window algorithms for fast exponentiation.
+	\textit{Riv. Mat. Univ. Parma}, 7(3*), 289--299.}
+	\medskip
 
+	\hypertarget{RivestShamirAdleman1978}{Rivest, R.~L., Shamir, A., Adleman, L. (1978).
+	A method for obtaining digital signatures and public-key cryptosystems.
+	\textit{Communications of the ACM}, 21(2), 120--126.}
+	\medskip
+
+	\hypertarget{Schonhage1975}{Schönhage, A. (1975).
+	A lower bound for the length of addition chains.
+	\textit{Theoretical Computer Science} (unspecified).}
 	\medskip
 
 	\hypertarget{Thurber1999}{Thurber, E.~G. (1999).
-			Efficient generation of minimal length addition chains.
-			\textit{SIAM Journal on Computing}, 28(4), 1247--1263.}
-
+	Efficient generation of minimal length addition chains.
+	\textit{SIAM Journal on Computing}, 28(4), 1247--1263.}
 	\medskip
 
-	\hypertarget{Knuth1997}{}
-	Knuth, D. E. (1997). \textit{The Art of Computer Programming, Vol. 2}. Addison-Wesley.
-
+	\hypertarget{RjabkoFionov2004}{Рябко, Б.~Я., Фионов, А.~Н. (2004).
+	Основы современной криптографии для специалистов в информационных технологиях.
+	\textit{Научный мир}, 2, 15--173.}
 	\medskip
 
-	\hypertarget{Thurber1999}{}
-	Thurber, E. G. (1999). Efficient generation of minimal addition chains. \textit{SIAM Journal on Computing}.
-
+	\hypertarget{Shvets2015}{Швец, А.~Н. (2015).
+	Быстрое возведение в степень [tiešsaiste].
+	Pieejams:\\ \url{http://mech.math.msu.su/~shvetz/54/inf/perl-examples/PerlExamples\_FastPower.xhtml}
+	[skatīts 13.11.2025.].}
 	\medskip
 
-	\hypertarget{Menezes1996}{}
-	Menezes, A. J., van Oorschot, P. C., Vanstone, S. A. (1996). \textit{Handbook of Applied Cryptography}. CRC Press.
-
-	\medskip
-
-	\hypertarget{Koc1994}{}
-	Koç, Ç. K. (1994). Analysis of sliding window techniques for exponentiation. \textit{Computers \& Mathematics with Applications}.
-
-	\medskip
-
-	\hypertarget{Schonhage1975}{}
-	Schönhage, A. (1975). A lower bound for the length of addition chains. \textit{Theoretical Computer Science}.
-
-	\medskip
-
-	\hypertarget{Bergeron1994}{}
-	Bergeron, F., Berstel, J., Brlek, S. (1994). Efficient computation of addition chains. \textit{Journal de Théorie des Nombres de Bordeaux}.
+	\hypertarget{Shnayer1996}{Шнайер, Б. (1996).
+	Прикладная криптография.
+	\textit{Триумф}, 19, 342--357.}
 
 }
 
